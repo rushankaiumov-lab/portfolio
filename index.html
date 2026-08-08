@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rushan Kaiumov — Senior Product Designer</title>
+<meta name="description" content="Senior Product Designer. Fintech and AI products. Currently at Tabby, previously Yandex.">
+<style>
+  :root{
+    --ink:#111;
+    --soft:#777;
+    --line:#e5e5e5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:#fff;
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+
+  header{
+    padding:40px 0 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+  }
+  .logo{font-weight:600}
+  .status{color:var(--soft);font-size:14px}
+
+  .hero{padding:88px 0 72px}
+  h1{
+    font-size:clamp(26px,5.5vw,36px);
+    font-weight:600;
+    line-height:1.2;
+    letter-spacing:-0.02em;
+    max-width:18ch;
+  }
+  .hero p{
+    margin-top:20px;
+    color:var(--soft);
+    max-width:48ch;
+  }
+  .hero p strong{color:var(--ink);font-weight:500}
+
+  section{padding:0 0 72px}
+  h2{
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:16px;
+  }
+
+  .work{border-top:1px solid var(--line)}
+  .row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:2px 24px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:inherit;
+  }
+  .row-title{font-weight:500}
+  a.row:hover .row-title{text-decoration:underline}
+  .row-sub{grid-column:1;font-size:14px;color:var(--soft);max-width:44ch}
+  .row-metric{
+    grid-column:2;grid-row:1 / span 2;
+    align-self:center;
+    text-align:right;
+    font-size:14px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .row-metric small{
+    display:block;
+    color:var(--soft);
+    font-size:13px;
+  }
+  .work-note{margin-top:14px;font-size:14px;color:var(--soft)}
+
+  blockquote p{max-width:52ch}
+  blockquote footer{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--soft);
+  }
+  blockquote footer strong{color:var(--ink);font-weight:500}
+
+  .contact-list{list-style:none;border-top:1px solid var(--line)}
+  .contact-list li{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+  }
+  .contact-label{font-size:14px;color:var(--soft)}
+  .contact-list a{
+    color:var(--ink);
+    font-weight:500;
+    text-decoration:none;
+    word-break:break-all;
+  }
+  .contact-list a:hover{text-decoration:underline}
+
+  .foot{
+    padding:0 0 48px;
+    font-size:13px;
+    color:var(--soft);
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  @media (max-width:560px){
+    .hero{padding:56px 0 56px}
+    section{padding:0 0 56px}
+    .row{grid-template-columns:1fr}
+    .row-metric{
+      grid-column:1;grid-row:auto;
+      text-align:left;
+      margin-top:4px;
+    }
+    .row-metric small{display:inline;margin-left:6px}
+    header{flex-direction:column;gap:4px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="logo">Rushan Kaiumov</span>
+    <span class="status">New portfolio in progress</span>
+  </header>
+
+  <div class="hero">
+    <h1>Product designer for fintech and AI products</h1>
+    <p><strong>Senior Product Designer at Tabby</strong> — the MENA buy-now-pay-later platform. Previously at Yandex Realty, where I designed an AI search assistant, 3D tours, and revenue-driving features for 20M monthly users. 14 years in design; I prototype in code.</p>
+  </div>
+
+  <section>
+    <h2>Selected work</h2>
+    <div class="work">
+      <a class="row" href="https://realty.yandex.ru/ai/hello/" target="_blank" rel="noopener">
+        <span class="row-title">Realty AI Assistant ↗</span>
+        <span class="row-sub">Conversation logic, comparison flow, and system states for an LLM-based property search. Shipped 2026.</span>
+        <span class="row-metric">2× conversion<small>to listing view</small></span>
+      </a>
+      <div class="row">
+        <span class="row-title">Saved Search</span>
+        <span class="row-sub">Rethinking how people track the property market: entry points, notifications, personal account.</span>
+        <span class="row-metric">+8.9M ₽ / week<small>revenue</small></span>
+      </div>
+      <div class="row">
+        <span class="row-title">3D Tours</span>
+        <span class="row-sub">Tour player, a capture app for agents, and the content production pipeline behind them.</span>
+        <span class="row-metric">+5% retention<small>user base growth</small></span>
+      </div>
+    </div>
+    <p class="work-note">Full case studies are being rewritten — shipping this fall.</p>
+  </section>
+
+  <section>
+    <h2>What people say</h2>
+    <blockquote>
+      <p>"Thanks for all the great work you're doing for Cheeze. I'm really excited about how much potential we have to really make a difference and I'm glad you are with us."</p>
+      <footer><strong>Marc Randolph</strong> — Netflix co-founder, on our work together at Cheeze</footer>
+    </blockquote>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <ul class="contact-list">
+      <li><span class="contact-label">Email</span><a href="mailto:rushan.kaiumov@gmail.com">rushan.kaiumov@gmail.com</a></li>
+      <li><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/kaiumov/" target="_blank" rel="noopener">linkedin.com/in/kaiumov</a></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Rushan Kaiumov</span>
+    <span>Barcelona, Spain</span>
+  </footer>
+
+</div>
+</body>
+</html>
