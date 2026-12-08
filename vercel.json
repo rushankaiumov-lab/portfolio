@@ -1,0 +1,19 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/cv", "destination": "/page60919515.html" },
+    { "source": "/about", "destination": "/page60922977.html" },
+    { "source": "/works", "destination": "/page60923031.html" },
+    { "source": "/works/saved-search", "destination": "/page62872659.html" },
+    { "source": "/works/yandexgpt", "destination": "/page61224023.html" },
+    { "source": "/works/cheeze", "destination": "/page61104019.html" },
+    { "source": "/home-ru", "destination": "/page61026609.html" },
+    { "source": "/about-ru", "destination": "/page60953543.html" },
+    { "source": "/cv-ru", "destination": "/page60954311.html" },
+    { "source": "/works-ru", "destination": "/page61032143.html" },
+    { "source": "/works-ru/saved-search", "destination": "/page61611811.html" },
+    { "source": "/works-ru/yandexgpt", "destination": "/page61368495.html" },
+    { "source": "/works-ru/cheeze", "destination": "/page61208239.html" }
+  ]
+}
