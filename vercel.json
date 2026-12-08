@@ -2,6 +2,8 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/works/:folder(images|css|js|files)/:path*", "destination": "/:folder/:path*" },
+    { "source": "/works-ru/:folder(images|css|js|files)/:path*", "destination": "/:folder/:path*" },
     { "source": "/cv", "destination": "/page60919515.html" },
     { "source": "/about", "destination": "/page60922977.html" },
     { "source": "/works", "destination": "/page60923031.html" },
