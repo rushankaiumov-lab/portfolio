@@ -3,170 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rushan Kaiumov — Senior Product Designer</title>
-<meta name="description" content="Senior Product Designer. Fintech and AI products. Currently at Tabby, previously Yandex.">
-<style>
-  :root{
-    --ink:#111;
-    --soft:#777;
-    --line:#e5e5e5;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    background:#fff;
-    color:var(--ink);
-    line-height:1.6;
-    font-size:16px;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
-
-  header{
-    padding:40px 0 0;
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:12px;
-  }
-  .logo{font-weight:600}
-  .status{color:var(--soft);font-size:14px}
-
-  .hero{padding:88px 0 72px}
-  h1{
-    font-size:clamp(26px,5.5vw,36px);
-    font-weight:600;
-    line-height:1.2;
-    letter-spacing:-0.02em;
-    max-width:18ch;
-  }
-  .hero p{
-    margin-top:20px;
-    color:var(--soft);
-    max-width:48ch;
-  }
-  .hero p strong{color:var(--ink);font-weight:500}
-
-  section{padding:0 0 72px}
-  h2{
-    font-size:14px;
-    font-weight:600;
-    margin-bottom:16px;
-  }
-
-  .work{border-top:1px solid var(--line)}
-  .row{
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:2px 24px;
-    padding:18px 0;
-    border-bottom:1px solid var(--line);
-    text-decoration:none;
-    color:inherit;
-  }
-  .row-title{font-weight:500}
-  a.row:hover .row-title{text-decoration:underline}
-  .row-sub{grid-column:1;font-size:14px;color:var(--soft);max-width:44ch}
-  .row-metric{
-    grid-column:2;grid-row:1 / span 2;
-    align-self:center;
-    text-align:right;
-    font-size:14px;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-  }
-  .row-metric small{
-    display:block;
-    color:var(--soft);
-    font-size:13px;
-  }
-  .work-note{margin-top:14px;font-size:14px;color:var(--soft)}
-
-  blockquote p{max-width:52ch}
-  blockquote footer{
-    margin-top:10px;
-    font-size:14px;
-    color:var(--soft);
-  }
-  blockquote footer strong{color:var(--ink);font-weight:500}
-
-  .contact-list{list-style:none;border-top:1px solid var(--line)}
-  .contact-list li{
-    padding:14px 0;
-    border-bottom:1px solid var(--line);
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:16px;
-  }
-  .contact-label{font-size:14px;color:var(--soft)}
-  .contact-list a{
-    color:var(--ink);
-    font-weight:500;
-    text-decoration:none;
-    word-break:break-all;
-  }
-  .contact-list a:hover{text-decoration:underline}
-
-  .foot{
-    padding:0 0 48px;
-    font-size:13px;
-    color:var(--soft);
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    flex-wrap:wrap;
-  }
-
-  a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-  @media (max-width:560px){
-    .hero{padding:56px 0 56px}
-    section{padding:0 0 56px}
-    .row{grid-template-columns:1fr}
-    .row-metric{
-      grid-column:1;grid-row:auto;
-      text-align:left;
-      margin-top:4px;
-    }
-    .row-metric small{display:inline;margin-left:6px}
-    header{flex-direction:column;gap:4px}
-  }
-</style>
+<title>Rushan Kaiumov — Product Designer</title>
+<meta name="description" content="Product designer working on AI and fintech products. Currently at Tabby, previously Yandex.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 
-  <header>
+  <header class="top">
     <span class="logo">Rushan Kaiumov</span>
-    <span class="status">New portfolio in progress</span>
+    <span class="top-right">Barcelona</span>
   </header>
 
   <div class="hero">
-    <h1>Product designer for fintech and AI products</h1>
-    <p><strong>Senior Product Designer at Tabby</strong> — the MENA buy-now-pay-later platform. Previously at Yandex Realty, where I designed an AI search assistant, 3D tours, and revenue-driving features for 20M monthly users. 14 years in design; I prototype in code.</p>
+    <div class="hero-text">
+      <h1>I design AI and fintech products, and build them in code to see if they work.</h1>
+      <p><strong>Senior Product Designer at Tabby</strong> — the largest buy-now-pay-later platform in MENA. Before that, Yandex: I built the conversation logic for an AI apartment search that's live and doubled conversion.</p>
+      <a class="more" href="#how">How I work</a>
+    </div>
+    <img src="images/portrait.webp" alt="Rushan Kaiumov" width="92" height="92">
   </div>
 
   <section>
     <h2>Selected work</h2>
     <div class="work">
-      <a class="row" href="https://realty.yandex.ru/ai/hello/" target="_blank" rel="noopener">
-        <span class="row-title">Realty AI Assistant ↗</span>
-        <span class="row-sub">Conversation logic, comparison flow, and system states for an LLM-based property search. Shipped 2026.</span>
+      <a class="row" href="cases/realty-ai.html">
+        <span class="row-title">Realty AI Assistant</span>
+        <span class="row-sub">Conversation logic, comparison and system states for an LLM-based property search. Yandex, shipped 2026.</span>
         <span class="row-metric">2× conversion<small>to listing view</small></span>
       </a>
-      <div class="row">
-        <span class="row-title">Saved Search</span>
-        <span class="row-sub">Rethinking how people track the property market: entry points, notifications, personal account.</span>
-        <span class="row-metric">+8.9M ₽ / week<small>revenue</small></span>
-      </div>
-      <div class="row">
+      <a class="row" href="cases/tabby-plus.html">
+        <span class="row-title">Tabby Plus</span>
+        <span class="row-sub">A paid subscription inside a credit product, across two regulated markets. Tabby, 2025–2026.</span>
+        <span class="row-metric">UAE &amp; KSA<small>shipped</small></span>
+      </a>
+      <a class="row" href="cases/3d-tours.html">
         <span class="row-title">3D Tours</span>
-        <span class="row-sub">Tour player, a capture app for agents, and the content production pipeline behind them.</span>
+        <span class="row-sub">Tour player, a capture app for agents, and the content pipeline behind them. Yandex, 2024–2025.</span>
         <span class="row-metric">+5% retention<small>user base growth</small></span>
-      </div>
+      </a>
+      <a class="row" href="cases/saved-search.html">
+        <span class="row-title">Saved Search</span>
+        <span class="row-sub">Rethinking how people track a property market they can't watch every day. Yandex, 2024.</span>
+        <span class="row-metric">+8.9M ₽ / week<small>revenue</small></span>
+      </a>
     </div>
-    <p class="work-note">Full case studies are being rewritten — shipping this fall.</p>
+  </section>
+
+  <section id="how">
+    <h2>How I work</h2>
+    <p style="margin-bottom:18px"><strong>I work with Claude every day, and it changed how I design.</strong> Not for generating screens. I argue with it, use it to find holes in my own reasoning, and use it to build. When I have an idea I don't make a Figma file to defend it — I vibe-code a prototype overnight and put it in front of the team the next morning. Arguments end fast when there's something to click. My own Android app is in Google Play. This site is a repo I push to.</p>
+    <p style="margin-bottom:18px"><strong>Designing with a model is mostly deciding what it's allowed to do.</strong> On the Yandex assistant the screens were the easy part. The hard part was the rules: don't search until you know the city and the budget. Ten results — show them all. Three thousand — don't dump them, ask another question. Someone asks about mortgage rates — that's not your job, say so and get back to apartments.</p>
+    <p style="margin-bottom:18px"><strong>In fintech the design question is usually what we're not allowed to do.</strong> Two countries, two regulators, and a subscription sitting inside a credit product. I'd rather find the legal and technical walls in the first week than hit them at design review. When the cancellation flow came up I didn't optimise it — you don't build a maze around the exit of a financial product.</p>
+      <p><strong>I can build the boring infrastructure too.</strong> I led the design system at Yandex Realty for a while — tokens, documented behaviour for every component, changelogs, reviews that covered animation and not just static screens. And on 3D tours I did work that wasn't design at all: found 3D artists, wrote their briefs, reviewed their output, ran the pipeline.</p>
   </section>
 
   <section>
