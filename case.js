@@ -311,33 +311,27 @@ document.querySelectorAll('[data-proto]').forEach(function(box){
   render();
 })();
 
-/* Touch screens have no hover: the interface inside the phone of each case card scrolls with the page instead. */
+/* Touch screens have no hover: the interface inside the phone of each case card glides once when the card comes into view.
+   (It used to follow the scroll position frame by frame, which stuttered while the page was moving.) */
 (function () {
   if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var DIST = 90, SHIFT = 100;
+  function target(it) { return it.x ? 'translateX(-' + SHIFT + 'px)' : 'translateY(-' + DIST + 'px)'; }
   var items = [].slice.call(document.querySelectorAll('.case')).map(function (card) {
     var s = card.querySelector('.phone__scroll, .tour__pano'); return s ? { card: card, s: s, x: s.classList.contains('tour__pano') } : null;
   }).filter(Boolean);
-  if (!items.length) return;
-  var DIST = 90, ticking = false;
-  items.forEach(function (it) { it.s.style.transition = 'none'; });
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight;
-    items.forEach(function (it) {
+  items.forEach(function (it) {
+    it.s.style.transition = 'transform 1.6s cubic-bezier(.45,.05,.25,1)';
+    var io = new IntersectionObserver(function (e) {
       if (it.card.classList.contains('case--open')) return;
-      var r = it.card.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      // 0 while the card is entering at the bottom of the screen, 1 once it has reached the upper part
-      var t = Math.max(0, Math.min(1, (vh * .7 - r.top) / (vh * .55)));
-      var e = t * t * (3 - 2 * t);
-      it.s.style.transform = it.x ? 'translateX(' + (-100 * e).toFixed(1) + 'px)' : 'translateY(' + (-DIST * e).toFixed(1) + 'px)';
-    });
-  }
-  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', req);
-  update();
+      var en = e[0];
+      if (en.isIntersecting && en.intersectionRatio >= .55) it.s.style.transform = target(it);
+      else if (!en.isIntersecting) it.s.style.transform = '';
+    }, { threshold: [0, .55] });
+    io.observe(it.card.querySelector('.case__row') || it.card);
+  });
 })();
 
 /* 3D tour prototype: load the scene only after a tap */
