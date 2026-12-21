@@ -698,3 +698,9 @@ html.modal-open { overflow: hidden; }
 .rdk__bar { left: calc(var(--u) * 236.73); top: calc(var(--u) * 338.71); width: calc(var(--u) * 148.75); height: auto; }
 .rdk__x { left: calc(var(--u) * 356.98); top: calc(var(--u) * 10.21); width: calc(var(--u) * 24); height: auto; }
 @media (max-width: 640px) { .rdk { margin: 0 24px 40px; padding: 16px; border-radius: 20px; } }
+
+/* Key strengths: no bullets, more air between items */
+#how-modal .strengths li { padding: 0 0 20px; line-height: 24px; }
+#how-modal .strengths li::before { content: none; }
+#how-modal .strengths li:last-child { padding-bottom: 0; }
+@media (max-width: 640px) { #how-modal .strengths li { padding: 0 0 16px; line-height: 22px; } #how-modal .strengths li:last-child { padding-bottom: 0; } }
