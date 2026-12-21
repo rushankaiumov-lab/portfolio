@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>3D tour prototype</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#1c1c1e;overflow:hidden;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;overscroll-behavior:none}
+  #stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+  #stage canvas{display:block;touch-action:none}
+  .ui{position:fixed;z-index:3}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:#161618;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+  .btn:active{transform:scale(.97)}
+  .sq{width:36px;padding:0}
+  /* top-left */
+  #top{left:14px;top:14px;display:flex;align-items:center;gap:10px}
+  #top .info{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:15px;padding:6px 12px;border-radius:10px;background:rgba(28,28,30,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #top .info b{font-weight:700}
+  #top .info span{opacity:.92}
+  #fs{right:14px;top:14px}
+  /* zoom */
+  #zoom{right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.18);overflow:hidden}
+  #zoom button{width:34px;height:34px;border:0;background:none;color:#161618;font:500 20px/1 inherit;cursor:pointer}
+  #zoom button+button{border-top:1px solid #e6e6e8}
+  /* bottom-right */
+  #foot{right:14px;bottom:14px;display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:10px;background:rgba(28,28,30,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #foot button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:6px 0;text-shadow:inherit}
+  #foot .brand{display:flex;align-items:center;gap:6px}
+  /* minimap */
+  #map{left:14px;bottom:14px;background:rgba(32,32,34,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:0;overflow:hidden;transition:box-shadow .2s}
+  #map canvas{display:block;cursor:pointer}
+  #map.open canvas{cursor:default}
+  #map .floors{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+  #map .floors button{width:26px;height:26px;border-radius:8px;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 12px/1 inherit;cursor:pointer}
+  #map .floors button.on{background:#fff;color:#161618}
+  #mapToggle{position:absolute;right:6px;top:6px;width:26px;height:26px;border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #map:not(.open) .floors{left:6px;top:6px}
+  #map:not(.open) .floors button{width:22px;height:22px;font-size:11px}
+  /* help */
+  #help{inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.28);z-index:6}
+  #help.on{display:flex}
+  #help .card{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:rgba(40,40,42,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:18px 20px 8px}
+  #help h3{margin:0;font-size:18px}
+  #help .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  #help .row{display:flex;gap:14px;padding:12px 0;align-items:flex-start}
+  #help .row i{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#8fc0ff}
+  #help .row b{display:block;font-size:14px;margin-bottom:2px}
+  #help .row span{font-size:12.5px;line-height:16px;opacity:.78}
+  /* misc */
+  #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .19s;z-index:4}
+  #fade.on{opacity:.55}
+  #loader{position:fixed;inset:0;z-index:9;background:#161618;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s,visibility .5s}
+  #loader.off{opacity:0;visibility:hidden}
+  #loader .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  #loader .spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#ffd24a;animation:sp .9s linear infinite}
+  #loader small{opacity:.6;font-size:12px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #hint{left:50%;bottom:22px;transform:translateX(-50%);padding:9px 14px;border-radius:12px;background:rgba(32,32,34,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+  #hint.hide{opacity:0}
+  #toast{left:50%;top:62px;transform:translateX(-50%);padding:9px 14px;border-radius:12px;background:#fff;color:#161618;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+  #toast.on{opacity:1}
+  @media (max-width:560px){
+    #top .info{display:none}
+    #hint{bottom:150px;font-size:12px}
+    #foot{bottom:10px}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="top" class="ui">
+  <button class="btn sq" id="call" aria-label="Call" title="Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="#161618"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></button>
+  <button class="btn" id="call2">Call me</button>
+  <div class="info"><b>Demo apartment · 96 m²</b><span id="roomName">Entrance</span></div>
+</div>
+<button class="ui btn sq" id="fs" aria-label="Fullscreen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#161618" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div id="zoom" class="ui"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
+
+<div id="map" class="ui">
+  <canvas id="mapc"></canvas>
+  <div class="floors"><button data-floor="1">2</button><button data-floor="0" class="on">1</button></div>
+  <button id="mapToggle" aria-label="Expand plan"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+</div>
+
+<div id="foot" class="ui"><button id="helpBtn">Help</button><span class="brand"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="#ffd24a"/><path d="M12 2v10l9-5zM12 12v10M3 7l9 5" stroke="#161618" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>Tours</span></div>
+
+<div id="hint" class="ui">Click the rings to move &middot; drag to look around</div>
+<div id="toast" class="ui">Demo: the button would start a call</div>
+
+<div id="help" class="ui">
+  <div class="card">
+    <div class="head"><h3>Help</h3><button class="btn" id="helpClose">Close</button></div>
+    <div class="row"><i>1&times;</i><div><b>Move with one click</b><span>Click a ring on the floor, or anywhere near it, to walk to that point.</span></div></div>
+    <div class="row"><i>MAP</i><div><b>Pick a point on the plan</b><span>Open the plan and tap a dot to jump there. Switch floors with the 1 / 2 buttons.</span></div></div>
+    <div class="row"><i>360</i><div><b>Look around</b><span>Drag with the mouse or a finger.</span></div></div>
+    <div class="row"><i>+/&minus;</i><div><b>Zoom</b><span>Scroll, pinch, or use the buttons on the right.</span></div></div>
+    <div class="row"><i>WASD</i><div><b>Walk with the keyboard</b><span>W A S D move you in that direction, arrow keys turn the view.</span></div></div>
+  </div>
+</div>
+
+<div id="fade"></div>
+<div id="loader"><div class="logo"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="#ffd24a"/><path d="M12 2v10l9-5zM12 12v10M3 7l9 5" stroke="#161618" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>Tours</div><div class="spin"></div><small>Loading tour</small></div>
+
+<script src="tour.js"></script>
+<script>
+  document.getElementById('call2').addEventListener('click',function(){document.getElementById('call').click()});
+</script>
+</body>
+</html>

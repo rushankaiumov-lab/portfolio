@@ -2,20 +2,140 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/works/:folder(images|css|js|files)/:path*", "destination": "/:folder/:path*" },
-    { "source": "/works-ru/:folder(images|css|js|files)/:path*", "destination": "/:folder/:path*" },
-    { "source": "/cv", "destination": "/page60919515.html" },
-    { "source": "/about", "destination": "/page60922977.html" },
-    { "source": "/works", "destination": "/page60923031.html" },
-    { "source": "/works/saved-search", "destination": "/page62872659.html" },
-    { "source": "/works/yandexgpt", "destination": "/page61224023.html" },
-    { "source": "/works/cheeze", "destination": "/page61104019.html" },
-    { "source": "/home-ru", "destination": "/page61026609.html" },
-    { "source": "/about-ru", "destination": "/page60953543.html" },
-    { "source": "/cv-ru", "destination": "/page60954311.html" },
-    { "source": "/works-ru", "destination": "/page61032143.html" },
-    { "source": "/works-ru/saved-search", "destination": "/page61611811.html" },
-    { "source": "/works-ru/yandexgpt", "destination": "/page61368495.html" },
-    { "source": "/works-ru/cheeze", "destination": "/page61208239.html" }
+    {
+      "source": "/archive",
+      "destination": "/archive/index.html"
+    },
+    {
+      "source": "/archive/works/:folder(images|css|js|files)/:path*",
+      "destination": "/archive/:folder/:path*"
+    },
+    {
+      "source": "/archive/works-ru/:folder(images|css|js|files)/:path*",
+      "destination": "/archive/:folder/:path*"
+    },
+    {
+      "source": "/archive/cv",
+      "destination": "/archive/page60919515.html"
+    },
+    {
+      "source": "/archive/about",
+      "destination": "/archive/page60922977.html"
+    },
+    {
+      "source": "/archive/works",
+      "destination": "/archive/page60923031.html"
+    },
+    {
+      "source": "/archive/works/saved-search",
+      "destination": "/archive/page62872659.html"
+    },
+    {
+      "source": "/archive/works/yandexgpt",
+      "destination": "/archive/page61224023.html"
+    },
+    {
+      "source": "/archive/works/cheeze",
+      "destination": "/archive/page61104019.html"
+    },
+    {
+      "source": "/archive/home-ru",
+      "destination": "/archive/page61026609.html"
+    },
+    {
+      "source": "/archive/about-ru",
+      "destination": "/archive/page60953543.html"
+    },
+    {
+      "source": "/archive/cv-ru",
+      "destination": "/archive/page60954311.html"
+    },
+    {
+      "source": "/archive/works-ru",
+      "destination": "/archive/page61032143.html"
+    },
+    {
+      "source": "/archive/works-ru/saved-search",
+      "destination": "/archive/page61611811.html"
+    },
+    {
+      "source": "/archive/works-ru/yandexgpt",
+      "destination": "/archive/page61368495.html"
+    },
+    {
+      "source": "/archive/works-ru/cheeze",
+      "destination": "/archive/page61208239.html"
+    },
+    {
+      "source": "/:folder(css|js|files|images)/:path*",
+      "destination": "/archive/:folder/:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/cv",
+      "destination": "/archive/cv",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/archive/about",
+      "permanent": false
+    },
+    {
+      "source": "/works",
+      "destination": "/archive/works",
+      "permanent": false
+    },
+    {
+      "source": "/works/saved-search",
+      "destination": "/archive/works/saved-search",
+      "permanent": false
+    },
+    {
+      "source": "/works/yandexgpt",
+      "destination": "/archive/works/yandexgpt",
+      "permanent": false
+    },
+    {
+      "source": "/works/cheeze",
+      "destination": "/archive/works/cheeze",
+      "permanent": false
+    },
+    {
+      "source": "/home-ru",
+      "destination": "/archive/home-ru",
+      "permanent": false
+    },
+    {
+      "source": "/about-ru",
+      "destination": "/archive/about-ru",
+      "permanent": false
+    },
+    {
+      "source": "/cv-ru",
+      "destination": "/archive/cv-ru",
+      "permanent": false
+    },
+    {
+      "source": "/works-ru",
+      "destination": "/archive/works-ru",
+      "permanent": false
+    },
+    {
+      "source": "/works-ru/saved-search",
+      "destination": "/archive/works-ru/saved-search",
+      "permanent": false
+    },
+    {
+      "source": "/works-ru/yandexgpt",
+      "destination": "/archive/works-ru/yandexgpt",
+      "permanent": false
+    },
+    {
+      "source": "/works-ru/cheeze",
+      "destination": "/archive/works-ru/cheeze",
+      "permanent": false
+    }
   ]
 }
