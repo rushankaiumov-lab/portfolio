@@ -94,7 +94,7 @@
     sync(); setTimeout(sync, 300);
     c.querySelectorAll('[data-dir]').forEach(function (b) {
       b.addEventListener('click', function (e) {
-        strip.scrollBy({ left: Number(b.dataset.dir) * 256, behavior: reduce ? 'auto' : 'smooth' });
+        strip.scrollBy({ left: Number(b.dataset.dir) * (Number(c.dataset.step) || 256), behavior: reduce ? 'auto' : 'smooth' });
         if (e.detail > 0) b.blur();
       });
     });
@@ -485,65 +485,145 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
 })();
 
 
-/* Realty AI desktop scenario: typing, chat scroll, carousel, pins, sidebar card; one looping timeline */
+/* Realty AI desktop scenario: request typed, thinking, market overview, refinement, offers, sidebar sliding out from under the chat; one looping timeline */
 (function () {
   var box = document.querySelector('[data-rdk]'); if (!box) return;
   var s = box.querySelector('.rdk__s');
   var q = function (a) { return box.querySelector(a); };
-  var cc = q('[data-cc]'), row = q('[data-row]'), ph = q('[data-ph]'), tx = q('[data-tx]'), sd = q('[data-sd]'), sc = q('[data-sc]'), ctrl = q('[data-ctrl]');
+  var m0 = q('[data-m0]'), clsBox = q('[data-cls]'), mv = q('[data-mv]'), sd = q('[data-sd]'), sc = q('[data-sc]');
+  var st = q('[data-st]'), cv = q('[data-cv]'), bph = q('[data-bph]'), snd = q('[data-snd]'), ph2 = q('[data-ph2]'), snd2 = q('[data-snd2]');
+  var ht1 = q('[data-ht1]'), ht2 = q('[data-ht2]'), b1 = q('[data-b1]'), b2 = q('[data-b2]'), th1 = q('[data-th1]'), th2 = q('[data-th2]');
+  var rw = q('[data-rw]'), row = q('[data-row]'), tap = q('[data-tap]'), act = q('[data-act]');
   var pins = [].slice.call(box.querySelectorAll('[data-pin]'));
   var POS = [[286, 66], [418, 44], [476, 134], [334, 188], [446, 236], [296, 292]];
-  pins.forEach(function (p, i) { p.style.left = 'calc(var(--u) * ' + (POS[i][0] - 10) + ')'; p.style.top = 'calc(var(--u) * ' + (POS[i][1] - 12) + ')'; });
-  var TEXT = 'Find me a three-room apartment in Moscow';
-  var T = 19000, anims = [], master = null, raf = 0;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EIO = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.16,1,.3,1)', EI = 'cubic-bezier(.5,0,.75,0)', POP = 'cubic-bezier(.34,1.56,.64,1)';
   function u(n) { return 'calc(var(--u) * ' + n + ')'; }
+  pins.forEach(function (p, i) { p.style.left = u(POS[i][0] - 10); p.style.top = u(POS[i][1] - 12); });
+  act.style.left = u(POS[4][0] - 10); act.style.top = u(POS[4][1] - 12);
+  var CL = [[300, 90, '512'], [362, 142, '1.2K'], [424, 104, '684'], [478, 178, '940'], [392, 236, '1.5K'], [330, 288, '420'], [456, 308, '376']];
+  var cls = CL.map(function (c) {
+    var d = document.createElement('span'); d.className = 'rdk__cl'; d.textContent = c[2];
+    d.style.left = u(c[0]); d.style.top = u(c[1]); clsBox.appendChild(d); return d;
+  });
+  var P1 = 'I found 4,236 three-room apartments in Moscow. Prices range from \u20BD18M in the outer districts to \u20BD90M in the center. What budget and area do you have in mind?';
+  var P2 = 'I found 27 three-room apartments up to \u20BD30M in the city center. Here are the best matches:';
+  var segs = [
+    { el: q('[data-bt]'), text: 'Find me a three-room apartment in Moscow', t0: 700, cps: 19, off: 3000, caret: true },
+    { el: q('[data-bt2]'), text: 'Up to \u20BD30M, near the city center', t0: 9400, cps: 22, off: 11200, caret: true },
+    { el: q('[data-p1]'), text: P1, t0: 5400, cps: 55, rest: true },
+    { el: q('[data-p2]'), text: P2, t0: 12800, cps: 55, rest: true }
+  ];
+  segs.forEach(function (g) { g.n = -1; });
+  var T = 26000, anims = [], master = null, raf = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EIO = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.16,1,.3,1)', POP = 'cubic-bezier(.34,1.56,.64,1)';
   function A(el, frames) {
     var kf = frames.map(function (f) { var o = { offset: f[0] / T }; for (var k in f[1]) o[k] = f[1][k]; if (f[2]) o.easing = f[2]; return o; });
     anims.push(el.animate(kf, { duration: T, iterations: Infinity, fill: 'both' }));
   }
-  function setStatic() {
-    cc.style.opacity = 1; cc.style.transform = 'translateY(' + u(-300) + ')'; row.style.transform = 'translateX(' + u(-215) + ')';
-    ph.style.opacity = 0; ctrl.style.opacity = 1; pins.forEach(function (p) { p.style.opacity = 1; });
-    sd.style.opacity = 1; sc.style.transform = 'translateY(' + u(-60) + ')';
+  function Y(n) { return 'translateY(' + u(n) + ')'; }
+  function X(n) { return 'translateX(' + u(n) + ')'; }
+  function appear(el, t, dur, dy) {
+    A(el, [[0, { opacity: 0, transform: Y(dy) }], [t, { opacity: 0, transform: Y(dy) }, EO], [t + dur, { opacity: 1, transform: Y(0) }], [T, { opacity: 1, transform: Y(0) }]]);
   }
-  if (reduce) { setStatic(); return; }
+  function fade(el, list) { A(el, list.map(function (x) { return [x[0], { opacity: x[1] }]; })); }
+  var PAN = 'translate(' + u(6) + ', ' + u(-53) + ') scale(1)', HOME = 'translate(0, 0) scale(1)';
   function build() {
-    A(ph, [[0, { opacity: 1 }], [500, { opacity: 1 }], [650, { opacity: 0 }], [17800, { opacity: 0 }], [18400, { opacity: 1 }], [T, { opacity: 1 }]]);
-    A(cc, [
-      [0, { opacity: 0, transform: 'translateY(' + u(14) + ')' }], [2900, { opacity: 0, transform: 'translateY(' + u(14) + ')' }, EO],
-      [3500, { opacity: 1, transform: 'translateY(0)' }], [4200, { opacity: 1, transform: 'translateY(0)' }, EIO],
-      [7200, { opacity: 1, transform: 'translateY(' + u(-300) + ')' }], [17000, { opacity: 1, transform: 'translateY(' + u(-300) + ')' }],
-      [17500, { opacity: 0, transform: 'translateY(' + u(-300) + ')' }], [17600, { opacity: 0, transform: 'translateY(' + u(14) + ')' }], [T, { opacity: 0, transform: 'translateY(' + u(14) + ')' }]
-    ]);
-    A(row, [[0, { transform: 'translateX(0)' }], [7700, { transform: 'translateX(0)' }, EIO], [9300, { transform: 'translateX(' + u(-215) + ')' }], [17500, { transform: 'translateX(' + u(-215) + ')' }], [17600, { transform: 'translateX(0)' }], [T, { transform: 'translateX(0)' }]]);
-    A(ctrl, [[0, { opacity: 0 }], [9600, { opacity: 0 }, 'ease-out'], [10200, { opacity: 1 }], [17000, { opacity: 1 }], [17500, { opacity: 0 }], [T, { opacity: 0 }]]);
-    pins.forEach(function (p, i) {
-      var st = 9700 + i * 230, hide = 'scale(.35)';
-      A(p, [[0, { opacity: 0, transform: hide }], [st, { opacity: 0, transform: hide }, POP], [st + 520, { opacity: 1, transform: 'scale(1)' }], [17000, { opacity: 1, transform: 'scale(1)' }], [17500, { opacity: 0, transform: 'scale(1)' }], [17501, { opacity: 0, transform: hide }], [T, { opacity: 0, transform: hide }]]);
+    fade(st, [[0, 1], [3000, 1], [3400, 0], [24800, 0], [25400, 1], [T, 1]]);
+    fade(cv, [[0, 0], [3200, 0], [3600, 1], [24400, 1], [25000, 0], [T, 0]]);
+    fade(bph, [[0, 1], [690, 1], [700, 0], [24700, 0], [24710, 1], [T, 1]]);
+    fade(ph2, [[0, 1], [9380, 1], [9390, 0], [11200, 0], [11210, 1], [T, 1]]);
+    A(snd, [[0, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }], [700, { backgroundColor: '#c9c8c6' }], [780, { backgroundColor: '#1a1a1a' }], [3000, { backgroundColor: '#1a1a1a', transform: 'scale(1)' }], [3120, { transform: 'scale(.86)' }], [3300, { backgroundColor: '#1a1a1a', transform: 'scale(1)' }], [T, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }]]);
+    A(snd2, [[0, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }], [9400, { backgroundColor: '#c9c8c6' }], [9480, { backgroundColor: '#1a1a1a' }], [11000, { backgroundColor: '#1a1a1a', transform: 'scale(1)' }], [11110, { transform: 'scale(.86)' }], [11250, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }], [T, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }]]);
+    appear(b1, 3700, 450, 8);
+    fade(th1, [[0, 0], [4200, 0], [4400, 1], [5200, 1], [5330, 0], [T, 0]]);
+    fade(ht1, [[0, 0], [5300, 0], [5600, 1], [12600, 1], [12900, 0], [T, 0]]);
+    fade(ht2, [[0, 0], [12700, 0], [13000, 1], [T, 1]]);
+    appear(b2, 11200, 450, 8);
+    fade(th2, [[0, 0], [11800, 0], [12000, 1], [12600, 1], [12720, 0], [T, 0]]);
+    appear(rw, 14900, 600, 10);
+    A(row, [[0, { transform: X(0) }], [16000, { transform: X(0) }, EIO], [17400, { transform: X(-215) }], [T, { transform: X(-215) }]]);
+    A(tap, [[0, { opacity: 0, transform: 'scale(1.6)' }], [17800, { opacity: 0, transform: 'scale(1.6)' }, EO], [18000, { opacity: 1, transform: 'scale(1)' }], [18200, { opacity: 1, transform: 'scale(.8)' }], [18500, { opacity: 0, transform: 'scale(1.3)' }], [T, { opacity: 0, transform: 'scale(1.3)' }]]);
+    fade(m0, [[0, 1], [12700, 1], [13300, 0], [24700, 0], [25400, 1], [T, 1]]);
+    cls.forEach(function (c, i) {
+      var t = 5600 + i * 140, hide = { opacity: 0, transform: 'scale(.4)' };
+      A(c, [[0, hide], [t, hide, POP], [t + 450, { opacity: 1, transform: 'scale(1)' }], [12600, { opacity: 1, transform: 'scale(1)' }], [12900, { opacity: 0, transform: 'scale(.6)' }], [T, hide]]);
     });
-    A(sd, [
-      [0, { opacity: 0, transform: 'translateX(' + u(36) + ')' }], [11600, { opacity: 0, transform: 'translateX(' + u(36) + ')' }, EO],
-      [12500, { opacity: 1, transform: 'translateX(0)' }], [16600, { opacity: 1, transform: 'translateX(0)' }, EI],
-      [17200, { opacity: 0, transform: 'translateX(' + u(36) + ')' }], [T, { opacity: 0, transform: 'translateX(' + u(36) + ')' }]
+    A(mv, [
+      [0, { opacity: 0, transform: 'translate(0, 0) scale(.92)' }], [12700, { opacity: 0, transform: 'translate(0, 0) scale(.92)' }, EO],
+      [13300, { opacity: 1, transform: HOME }], [18200, { opacity: 1, transform: HOME }, EIO],
+      [18900, { opacity: 1, transform: PAN }], [22600, { opacity: 1, transform: PAN }, EIO],
+      [23300, { opacity: 1, transform: HOME }], [24700, { opacity: 1, transform: HOME }],
+      [25300, { opacity: 0, transform: HOME }], [T, { opacity: 0, transform: 'translate(0, 0) scale(.92)' }]
     ]);
-    A(sc, [[0, { transform: 'translateY(0)' }], [13200, { transform: 'translateY(0)' }, EIO], [16000, { transform: 'translateY(' + u(-430) + ')' }], [17200, { transform: 'translateY(' + u(-430) + ')' }], [17201, { transform: 'translateY(0)' }], [T, { transform: 'translateY(0)' }]]);
+    pins.forEach(function (p, i) {
+      var t = 13000 + i * 230, hide = { opacity: 0, transform: 'scale(.35)' };
+      A(p, [[0, hide], [t, hide, POP], [t + 520, { opacity: 1, transform: 'scale(1)' }], [T, { opacity: 1, transform: 'scale(1)' }]]);
+    });
+    A(act, [[0, { opacity: 0, transform: 'scale(1)' }], [18200, { opacity: 0, transform: 'scale(1)' }], [18450, { opacity: 1, transform: 'scale(1.1)' }], [22600, { opacity: 1, transform: 'scale(1.1)' }], [22850, { opacity: 0, transform: 'scale(1)' }], [T, { opacity: 0, transform: 'scale(1)' }]]);
+    A(sd, [
+      [0, { opacity: 0, transform: X(-155) }], [18200, { opacity: 0, transform: X(-155) }, EIO],
+      [18500, { opacity: 1, transform: X(0) }], [22600, { opacity: 1, transform: X(0) }, EIO],
+      [22900, { opacity: 0, transform: X(-155) }], [T, { opacity: 0, transform: X(-155) }]
+    ]);
+    A(sc, [[0, { transform: Y(0) }], [19200, { transform: Y(0) }, EIO], [21800, { transform: Y(-430) }], [T, { transform: Y(-430) }]]);
     master = s.animate([{ opacity: 1 }, { opacity: 1 }], { duration: T, iterations: Infinity });
     anims.push(master);
   }
-  var last = -1;
-  function typed(t) {
-    var n = 0;
-    if (t >= 700 && t < 2900) n = Math.min(TEXT.length, Math.floor((t - 700) / 2000 * TEXT.length * 1.0) + 1); else n = 0;
-    if (n > TEXT.length) n = TEXT.length;
-    if (t >= 2900) n = 0;
-    if (n !== last) { last = n; tx.textContent = TEXT.slice(0, n); tx.classList.toggle('on', t >= 650 && t < 2900); }
+  function seg(g, t) {
+    var L = g.text.length, n = t < g.t0 ? 0 : Math.min(L, Math.floor((t - g.t0) * g.cps / 1000) + 1);
+    if (g.off && t >= g.off) n = 0;
+    if (n !== g.n) {
+      g.n = n;
+      if (g.rest) { g.el.firstChild.textContent = g.text.slice(0, n); g.el.lastChild.textContent = g.text.slice(n); }
+      else g.el.textContent = g.text.slice(0, n);
+    }
+    if (g.caret) g.el.classList.toggle('on', t >= g.t0 - 400 && t < g.off);
   }
-  function tick() { var t = (master.currentTime || 0) % T; typed(t); raf = requestAnimationFrame(tick); }
+  function tick() { var t = (master.currentTime || 0) % T; segs.forEach(function (g) { seg(g, t); }); raf = requestAnimationFrame(tick); }
+  if (reduce) {
+    build();
+    anims.forEach(function (a) { a.pause(); a.currentTime = 20500; });
+    segs.forEach(function (g) { seg(g, 20500); });
+    return;
+  }
   function play() { if (!master) build(); anims.forEach(function (a) { a.play(); }); if (!raf) raf = requestAnimationFrame(tick); }
   function pause() { anims.forEach(function (a) { a.pause(); }); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else pause(); }, { threshold: .3 });
   io.observe(box);
+})();
 
+/* Deck of insight cards: the top card leaves at an angle under the pile, the next one grows to the size of the one that left */
+(function () {
+  var deck = document.querySelector('[data-deck]');
+  if (!deck) return;
+  var cards = [].slice.call(deck.querySelectorAll('.deck__c')), n = cards.length, front = 0, timer = null, vis = false, hov = false;
+  var STEP = 4800, OUT = 1000;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slotOf(i) { return Math.min(3, (i - front + n) % n); }
+  function layout(skip) {
+    cards.forEach(function (c, i) {
+      if (c === skip) return;
+      c.dataset.slot = slotOf(i); c.style.zIndex = 20 - ((i - front + n) % n);
+    });
+  }
+  function next() {
+    var out = cards[front];
+    front = (front + 1) % n;
+    if (still) { layout(); return; }
+    var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 60;
+    out.style.setProperty('--ox', Math.round(Math.cos(a) * d * 1.3) + 'px');
+    out.style.setProperty('--oy', Math.round(Math.sin(a) * d * .8) + 'px');
+    out.style.setProperty('--or', ((Math.random() * 14 - 7)).toFixed(1) + 'deg');
+    out.classList.add('is-out'); out.style.zIndex = 40;
+    layout(out);
+    setTimeout(function () { out.classList.remove('is-out'); out.dataset.slot = 3; out.style.zIndex = 1; }, OUT);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function go() { stop(); if (!still && vis && !hov && !document.hidden) timer = setInterval(next, STEP); }
+  layout();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; go(); }, { threshold: .2 }).observe(deck);
+  }
+  document.addEventListener('visibilitychange', go);
+  deck.addEventListener('click', function () { next(); go(); });
 })();

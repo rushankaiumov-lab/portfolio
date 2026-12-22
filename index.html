@@ -371,36 +371,22 @@
           <p class="body">This case is&nbsp;about the&nbsp;AI assistant: you describe the&nbsp;apartment you need in&nbsp;a&nbsp;chat instead of&nbsp;setting filters. It&nbsp;works for&nbsp;new builds, resale and&nbsp;rentals; the&nbsp;accent here is&nbsp;on&nbsp;new builds.</p>
         </div>
 
-        <figure class="rai-hero"><img src="assets/case/rai-desktop.webp" width="816" height="582" alt="Desktop version of the assistant: chat on the left, a listing card and the map on the right" loading="lazy" draggable="false"><figcaption>Desktop version. Matching offers appear in&nbsp;the chat and on&nbsp;the map. A&nbsp;separate sidebar shows information about the property.</figcaption></figure>
-
-        <div class="rdk" data-rdk role="img" aria-label="Animation of the desktop scenario: the request is typed in, the answer scrolls with a market summary and listing cards, pins appear on the map, a listing card opens in the sidebar">
-          <div class="rdk__box"><div class="rdk__s">
-            <img class="rdk__map" src="assets/case/rd-map.webp" width="1414" height="1012" alt="" draggable="false">
-            <img class="rdk__pin" data-pin="0" src="assets/case/rd-pin1.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="1" src="assets/case/rd-pin2.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="2" src="assets/case/rd-pin3.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="3" src="assets/case/rd-pin4.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="4" src="assets/case/rd-pin5.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="5" src="assets/case/rd-pin6.webp" width="126" height="150" alt="" draggable="false">
-            <img class="rdk__ctrl" data-ctrl src="assets/case/rd-ctrl.webp" width="90" height="210" alt="" draggable="false">
-            <div class="rdk__pn">
-              <div class="rdk__cw"><div class="rdk__cc" data-cc>
-                <img src="assets/case/rd-chat.webp" width="639" height="2775" alt="" draggable="false">
-                <div class="rdk__rw"><img data-row src="assets/case/rd-row.webp" width="1284" height="306" alt="" draggable="false"></div>
-              </div></div>
-              <img class="rdk__hdr" src="assets/case/rd-hdr.webp" width="693" height="126" alt="" draggable="false">
-              <img class="rdk__inp" src="assets/case/rd-inp.webp" width="693" alt="" draggable="false">
-              <img class="rdk__ph" data-ph src="assets/case/rd-ph.webp" alt="" draggable="false">
-              <span class="rdk__tx" data-tx></span>
-            </div>
-            <div class="rdk__sd" data-sd>
-              <img class="rdk__sdbg" src="assets/case/rd-side.webp" width="362" height="802" alt="" draggable="false">
-              <div class="rdk__sw"><img data-sc src="assets/case/rd-card.webp" width="447" height="2495" alt="" draggable="false"></div>
-              <img class="rdk__bar" src="assets/case/rd-bar.webp" alt="" draggable="false">
-              <img class="rdk__x" src="assets/case/rd-x.webp" alt="" draggable="false">
-            </div>
-          </div></div>
-        </div>
-
         <h3 class="h2">AI assistant</h3>
         <div class="blk"><h4 class="sub">Task</h4><p class="body">The&nbsp;first version turned a&nbsp;request into filters and&nbsp;showed the&nbsp;results. There was no dialogue: if the&nbsp;result was off, the&nbsp;user started again. We&nbsp;needed an&nbsp;assistant that understands free text, asks to&nbsp;clarify, keeps the&nbsp;context and&nbsp;helps to&nbsp;compare.</p></div>
 
         <h3 class="h2">What I&nbsp;did</h3>
+        <div class="blk blk--s"><h4 class="sub">Research: what goes into the&nbsp;MVP</h4><p class="body">We collected all job stories from existing research and&nbsp;ranked them by&nbsp;priority: importance versus ease of&nbsp;implementation. We&nbsp;ran user tests and&nbsp;found the&nbsp;sharpest user pains. As&nbsp;a&nbsp;result, we&nbsp;shaped the&nbsp;main look of&nbsp;the&nbsp;MVP with the&nbsp;following parameters:</p></div>
+        <div class="deck" data-deck role="group" aria-label="What the MVP had to do">
+          <ol class="deck__list">
+            <li class="deck__c"><span>Nudge the user to enter a&nbsp;detailed request</span></li>
+            <li class="deck__c"><span>Nudge the user to keep the&nbsp;dialogue going</span></li>
+            <li class="deck__c"><span>Give a&nbsp;market overview at&nbsp;the&nbsp;preliminary analysis stage</span></li>
+            <li class="deck__c"><span>Build trust in&nbsp;the&nbsp;information and&nbsp;prices</span></li>
+            <li class="deck__c"><span>Let users compare listings by&nbsp;key parameters</span></li>
+            <li class="deck__c"><span>Keep a&nbsp;friendly, trustworthy tone of&nbsp;voice</span></li>
+            <li class="deck__c"><span>Pick the&nbsp;suitable offers out of&nbsp;the&nbsp;noise of&nbsp;search results</span></li>
+          </ol>
+        </div>
         <div class="blk"><h4 class="sub">Start with a&nbsp;question</h4><p class="body">The&nbsp;start screen asks one thing: what apartment are you looking for. Three hints show where to&nbsp;begin: a&nbsp;new build, resale or&nbsp;rent.</p></div>
         <div class="carousel" data-carousel>
           <div class="strip strip--cap strip--tall" tabindex="0" role="region" aria-label="Assistant screens on a phone">
@@ -416,11 +402,72 @@
             <button class="round" type="button" data-dir="1" aria-label="Next"><svg width="20" height="20" viewBox="14 14 20 20" fill="none" aria-hidden="true"><path d="M21.4404 27.5356L24.9766 24.0005L21.4404 20.4644L22.6191 19.2856L27.333 23.9995L22.6191 28.7144L21.4404 27.5356Z" fill="currentColor"/></svg></button>
           </div>
         </div>
-        <div class="blk"><h4 class="sub">A&nbsp;market summary first</h4><p class="body">For a&nbsp;broad request the&nbsp;assistant first describes the&nbsp;market of&nbsp;new builds, so it&nbsp;is&nbsp;clear what to&nbsp;ask next.</p></div>
-        <div class="blk"><h4 class="sub">Chat and&nbsp;map in&nbsp;one interface</h4><p class="body">Listings come to&nbsp;the&nbsp;chat as&nbsp;cards and&nbsp;to&nbsp;the&nbsp;map as&nbsp;pins. A&nbsp;tap on&nbsp;a&nbsp;card opens the&nbsp;listing.</p></div>
-        <div class="blk"><h4 class="sub">Compare listings</h4><p class="body">Cards can be put aside and&nbsp;compared. The&nbsp;user asks in&nbsp;text, from a&nbsp;hint or&nbsp;with a&nbsp;button.</p></div>
-        <div class="blk"><h4 class="sub">Save to&nbsp;favorites</h4><p class="body">A&nbsp;listing can be saved right from its card. The&nbsp;button changes its text and&nbsp;icon, and&nbsp;saved listings collect above the&nbsp;input next to Compare and&nbsp;Details. If&nbsp;the user removes them by&nbsp;mistake, a&nbsp;snackbar offers Undo for&nbsp;3&nbsp;seconds.</p></div>
-        <div class="blk"><h4 class="sub">Clarifying questions</h4><p class="body">At&nbsp;the end of&nbsp;an&nbsp;answer the&nbsp;assistant suggests what to&nbsp;clarify next: floor, views, finishing, or&nbsp;a&nbsp;shortlist of&nbsp;the&nbsp;most relevant listings.</p></div>
+        <div class="blk"><h4 class="sub">How the&nbsp;chat works</h4><p class="body">For a&nbsp;broad request the&nbsp;assistant first describes the&nbsp;market of&nbsp;new builds, so it&nbsp;is&nbsp;clear what to&nbsp;ask next.</p><p class="body">Listings come to&nbsp;the&nbsp;chat as&nbsp;cards and&nbsp;to&nbsp;the&nbsp;map as&nbsp;pins. A&nbsp;tap on&nbsp;a&nbsp;card opens the&nbsp;listing.</p><p class="body">Listings can be put aside and&nbsp;compared. The&nbsp;user asks in&nbsp;text, from a&nbsp;hint or&nbsp;with a&nbsp;button.</p></div>
+
+        <div class="rdk" data-rdk role="img" aria-label="Animation of the desktop scenario: the user types a request, gets a market overview, refines the search, receives a short list of offers in the chat and on the map, and opens an offer in a sidebar that slides out from under the chat">
+          <div class="rdk__box"><div class="rdk__s">
+            <img class="rdk__m0" data-m0 src="assets/case/rd-map0.webp" width="820" height="1024" alt="" draggable="false">
+            <div class="rdk__cls" data-cls></div>
+            <div class="rdk__mv" data-mv>
+              <img class="rdk__map" src="assets/case/rd-map.webp" width="1414" height="1012" alt="" draggable="false">
+              <img class="rdk__pin" data-pin="0" src="assets/case/rd-pin1.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="1" src="assets/case/rd-pin2w.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="2" src="assets/case/rd-pin3.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="3" src="assets/case/rd-pin4.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="4" src="assets/case/rd-pin5.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin" data-pin="5" src="assets/case/rd-pin6.webp" width="126" height="150" alt="" draggable="false"><img class="rdk__pin rdk__pin--on" data-act src="assets/case/rd-pin5g.webp" width="126" height="150" alt="" draggable="false">
+            </div>
+            <img class="rdk__ctrl" src="assets/case/rd-ctrl.webp" width="90" height="210" alt="" draggable="false">
+            <div class="rdk__sd" data-sd>
+              <img class="rdk__sdbg" src="assets/case/rd-side.webp" width="362" height="802" alt="" draggable="false">
+              <div class="rdk__sw"><img data-sc src="assets/case/rd-card.webp" width="447" height="2495" alt="" draggable="false"></div>
+              <img class="rdk__bar" src="assets/case/rd-bar.webp" alt="" draggable="false">
+              <i class="rdk__x"></i>
+            </div>
+            <div class="rdk__pn">
+              <div class="rdk__st" data-st>
+                <img class="rdk__lg" src="assets/case/rd-logo.webp" width="24" height="26" alt="" draggable="false">
+                <p class="rdk__h1">What kind of apartment are you looking for?</p>
+                <div class="rdk__bi"><span class="rdk__bph" data-bph>Describe the apartment parameters</span><span class="rdk__bt" data-bt></span><i class="rdk__snd" data-snd></i></div>
+                <div class="rdk__chips"><span>New buildings</span><span>Resale</span><span>Rent</span></div>
+              </div>
+              <div class="rdk__cv" data-cv>
+                <div class="rdk__hd"><img src="assets/case/rd-logo.webp" width="24" height="26" alt="" draggable="false"><span class="rdk__ht" data-ht1>Found 4,236 listings</span><span class="rdk__ht" data-ht2>Found 27 listings</span><span class="rdk__nc">New chat</span></div>
+                <div class="rdk__ch">
+                  <div class="rdk__ub" data-b1><span>Find me a three-room apartment in Moscow</span></div>
+                  <div class="rdk__an">
+                    <div class="rdk__th" data-th1><i><b></b><b></b><b></b></i><span>Thinking</span></div>
+                    <p class="rdk__p" data-p1><span></span><span class="rdk__gh"></span></p>
+                  </div>
+                  <div class="rdk__ub" data-b2><span>Up to &#8381;30M, near the city center</span></div>
+                  <div class="rdk__an">
+                    <div class="rdk__th" data-th2><i><b></b><b></b><b></b></i><span>Thinking</span></div>
+                    <p class="rdk__p" data-p2><span></span><span class="rdk__gh"></span></p>
+                    <div class="rdk__rw" data-rw><img data-row src="assets/case/rd-row.webp" width="1284" height="306" alt="" draggable="false"><i class="rdk__tap" data-tap></i></div>
+                  </div>
+                </div>
+                <div class="rdk__bi rdk__bi--b"><span class="rdk__bph" data-ph2>Ask your question</span><span class="rdk__bt" data-bt2></span><i class="rdk__snd" data-snd2></i></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="blk"><p class="body">The&nbsp;chat understands the&nbsp;context of&nbsp;a&nbsp;request, not&nbsp;only filters. It&nbsp;knows the&nbsp;surroundings: a&nbsp;park or&nbsp;a&nbsp;river nearby, the&nbsp;district, the&nbsp;distance to&nbsp;infrastructure and&nbsp;transport access. It&nbsp;reads property parameters: ceiling height, housing class, services such as&nbsp;a&nbsp;concierge, parking and&nbsp;video surveillance.</p><p class="body">It&nbsp;also understands who the&nbsp;home is&nbsp;for: a&nbsp;family with children, a&nbsp;budget option for&nbsp;retirees, a&nbsp;first home for&nbsp;a&nbsp;young person, a&nbsp;quiet place for&nbsp;remote work, a&nbsp;flat to&nbsp;rent out.</p></div>
+
+        <div class="blk"><h4 class="sub">UX testing</h4><p class="body">I&nbsp;validated the&nbsp;debatable decisions through UX research: surveys and&nbsp;first-click maps. The&nbsp;question: &ldquo;You are using a&nbsp;smart chat to&nbsp;find an&nbsp;apartment. Where would you click to&nbsp;see all the&nbsp;apartments found for you?&rdquo;</p></div>
+        <div class="carousel" data-carousel data-step="486">
+          <div class="strip strip--ux" tabindex="0" role="region" aria-label="First-click test results">
+            <img src="assets/case/rai-ux1.webp" width="470" height="345" alt="First-click heatmap on the assistant answer screen, test 1" loading="lazy" draggable="false">
+            <img src="assets/case/rai-ux2.webp" width="470" height="345" alt="First-click heatmap on the assistant answer screen, test 2" loading="lazy" draggable="false">
+          </div>
+          <div class="carousel__nav">
+            <button class="round" type="button" data-dir="-1" aria-label="Previous"><svg width="20" height="20" viewBox="14 14 20 20" fill="none" aria-hidden="true"><path d="M26.5596 20.4644L23.0234 23.9995L26.5596 27.5356L25.3809 28.7144L20.667 24.0005L25.3809 19.2856L26.5596 20.4644Z" fill="currentColor"/></svg></button>
+            <button class="round" type="button" data-dir="1" aria-label="Next"><svg width="20" height="20" viewBox="14 14 20 20" fill="none" aria-hidden="true"><path d="M21.4404 27.5356L24.9766 24.0005L21.4404 20.4644L22.6191 19.2856L27.333 23.9995L22.6191 28.7144L21.4404 27.5356Z" fill="currentColor"/></svg></button>
+          </div>
+        </div>
+
+        <h3 class="h2 top24">Results</h3>
+        <dl class="results">
+          <div><dt>20M+</dt><dd>Visitors per&nbsp;month on&nbsp;Yandex Realty</dd></div>
+          <div><dt>50K+</dt><dd>Chats with the&nbsp;assistant</dd></div>
+          <div><dt>5&nbsp;min</dt><dd>Average time in&nbsp;a&nbsp;chat with the&nbsp;assistant</dd></div>
+          <div><dt>+20%</dt><dd>Conversion to&nbsp;a&nbsp;call</dd></div>
+        </dl>
         </div>
        </div>
       </div>
