@@ -43,10 +43,6 @@
           others.forEach(function (c) { c.setOpen(false, false, true); });
           var d = card.getBoundingClientRect().top - anchor;
           if (d) window.scrollBy(0, d);
-          requestAnimationFrame(function () {
-            var top = card.getBoundingClientRect().top;
-            if (top > 24 || top < 0) window.scrollTo({ top: window.scrollY + top - 24, behavior: reduce ? 'auto' : 'smooth' });
-          });
           scroll = false;   // skip the usual nudge below
         }
       }
