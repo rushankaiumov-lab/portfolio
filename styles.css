@@ -760,3 +760,9 @@ html.modal-open { overflow: hidden; }
 /* UX test results carousel */
 .carousel .strip--ux { display: flex; gap: 16px; scroll-padding-left: 32px; }
 .carousel .strip--ux img { display: block; flex: 0 0 auto; width: min(470px, calc(100vw - 96px)); height: auto; border-radius: 9.3px; scroll-snap-align: start; }
+
+/* 3D tour: wide modal; the close button sits above the card so it never covers the player's own buttons */
+.modal--tour { width: min(1280px, calc(100% - 24px)); }
+.modal__card--tour { position: static; padding: 0; overflow: hidden; background: #111; border-radius: 24px; max-height: none; }
+.modal__card--tour iframe { display: block; width: 100%; height: min(740px, calc(100dvh - 120px)); border: 0; }
+.modal--tour .modal__close { position: absolute; top: auto; bottom: calc(100% + 12px); right: 0; background-color: #fff; z-index: 2; }

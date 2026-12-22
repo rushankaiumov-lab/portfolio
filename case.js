@@ -343,10 +343,24 @@ document.querySelectorAll('[data-tour]').forEach(function (box) {
     /* Inside a preview frame other sites cannot be embedded: let the link open the tour in a new tab. */
     if (c.tagName === 'A' && framed) return;
     e.preventDefault();
+    var d = document.getElementById('tour-modal');
+    if (d && d.showModal) {
+      /* Open the tour in a wide dialog; the scene loads on open and stops on close */
+      var mf = d.querySelector('iframe');
+      mf.setAttribute('src', f.getAttribute('data-src'));
+      d.showModal(); document.documentElement.classList.add('modal-open');
+      d.addEventListener('close', function () { document.documentElement.classList.remove('modal-open'); mf.setAttribute('src', 'about:blank'); try { c.focus(); } catch (err) {} }, { once: true });
+      return;
+    }
     f.setAttribute('src', f.getAttribute('data-src'));
     c.classList.add('is-hidden'); setTimeout(function () { c.hidden = true; }, 450);
     f.addEventListener('load', function () { try { f.focus(); } catch (err) {} }, { once: true });
   });
+  var td = document.getElementById('tour-modal');
+  if (td && !td.dataset.bound) {
+    td.dataset.bound = '1';
+    td.addEventListener('click', function (e) { if (e.target === td || e.target.hasAttribute('data-modal-close')) td.close(); });
+  }
 });
 
 /* Screen recordings play only while they are on screen (and not with reduced motion) */
