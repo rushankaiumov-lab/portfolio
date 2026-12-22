@@ -9,7 +9,9 @@
     setTimeout(function () { logos.classList.add('is-ready'); }, reduce ? 0 : 3100);
   }
 
-  /* Case expand / collapse */
+  /* Case expand / collapse. Only one case is open at a time: opening one folds the others, and the page is
+     kept in place while they fold (the clicked card stays where it is on screen). */
+  var cases = [];
   document.querySelectorAll('.case--expandable').forEach(function (card) {
     var btn = card.querySelector('[data-case-toggle]');
     var label = btn.querySelector('span');
@@ -31,8 +33,23 @@
       if (card.classList.contains('case--open')) details.style.height = 'auto';
     }
 
-    function setOpen(open, scroll) {
+    function setOpen(open, scroll, instant) {
       preload();
+      if (open && scroll) {
+        var others = cases.filter(function (c) { return c.card !== card && c.card.classList.contains('case--open'); });
+        if (others.length) {
+          // fold the others at once and shift the page by the same amount in the same frame: the clicked card does not move
+          var anchor = card.getBoundingClientRect().top;
+          others.forEach(function (c) { c.setOpen(false, false, true); });
+          var d = card.getBoundingClientRect().top - anchor;
+          if (d) window.scrollBy(0, d);
+          requestAnimationFrame(function () {
+            var top = card.getBoundingClientRect().top;
+            if (top > 24 || top < 0) window.scrollTo({ top: window.scrollY + top - 24, behavior: reduce ? 'auto' : 'smooth' });
+          });
+          scroll = false;   // skip the usual nudge below
+        }
+      }
       card.classList.toggle('case--open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       label.textContent = open ? 'Show less' : 'View case';
@@ -46,8 +63,10 @@
           if (top > want) window.scrollBy({ top: top - want, behavior: reduce ? 'auto' : 'smooth' });
         }, 120);
       }
-      if (reduce) {
+      if (reduce || instant) {
+        if (instant) details.style.transition = 'none';
         details.style.height = open ? 'auto' : '0px';
+        if (instant) { void details.offsetHeight; details.style.transition = ''; }
         if (open) details.removeAttribute('inert'); else details.setAttribute('inert', '');
         return;
       }
@@ -76,6 +95,7 @@
       if (btn.contains(e.target) || e.target.closest('a')) return;
       setOpen(!card.classList.contains('case--open'), true);
     });
+    cases.push({ card: card, setOpen: setOpen });
     if (card.id && location.hash === '#' + card.id) setOpen(true, false);
   });
 
@@ -200,7 +220,7 @@ document.querySelectorAll('[data-proto]').forEach(function(box){
   }
   size();
   f.addEventListener('load',function(){ fit(); setTimeout(fit,400); });
-  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ size(); fit(); },120); });
+  var rt, lw=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth===lw) return; /* height-only resize = mobile URL bar showing/hiding while scrolling: ignore, it made the page jump */ lw=window.innerWidth; clearTimeout(rt); rt=setTimeout(function(){ size(); fit(); },120); });
 })();
 
 (function(){

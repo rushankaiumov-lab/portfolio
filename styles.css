@@ -766,3 +766,6 @@ html.modal-open { overflow: hidden; }
 .modal__card--tour { position: static; padding: 0; overflow: hidden; background: #111; border-radius: 24px; max-height: none; }
 .modal__card--tour iframe { display: block; width: 100%; height: min(740px, calc(100dvh - 120px)); border: 0; }
 .modal--tour .modal__close { position: absolute; top: auto; bottom: calc(100% + 12px); right: 0; background-color: #fff; z-index: 2; }
+
+/* cases fold/unfold under script control that keeps the clicked card in place: no browser scroll anchoring on top of it */
+html { overflow-anchor: none; }
