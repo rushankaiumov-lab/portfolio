@@ -11,7 +11,7 @@
 
   /* Case expand / collapse. Only one case is open at a time: opening one folds the others, and the page is
      kept in place while they fold (the clicked card stays where it is on screen). */
-  var cases = [];
+  var cases = window.rkAcc = [];
   document.querySelectorAll('.case--expandable').forEach(function (card) {
     var btn = card.querySelector('[data-case-toggle]');
     var label = btn.querySelector('span');
@@ -36,7 +36,7 @@
     function setOpen(open, scroll, instant) {
       preload();
       if (open && scroll) {
-        var others = cases.filter(function (c) { return c.card !== card && c.card.classList.contains('case--open'); });
+        var others = cases.filter(function (c) { return c.card !== card && c.isOpen(); });
         if (others.length) {
           // fold the others at once and shift the page by the same amount in the same frame: the clicked card does not move
           var anchor = card.getBoundingClientRect().top;
@@ -95,7 +95,7 @@
       if (btn.contains(e.target) || e.target.closest('a')) return;
       setOpen(!card.classList.contains('case--open'), true);
     });
-    cases.push({ card: card, setOpen: setOpen });
+    cases.push({ card: card, setOpen: setOpen, isOpen: function () { return card.classList.contains('case--open'); } });
     if (card.id && location.hash === '#' + card.id) setOpen(true, false);
   });
 
@@ -456,15 +456,29 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   setClip(); window.addEventListener('load',setClip);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!open) setClip(); });
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(open){ clip.style.height='auto'; } else setClip(); },120); });
-  btn.addEventListener('click',function(e){
-    e.preventDefault(); open=!open;
+  function setOpen(o,scroll,instant){
+    if(o&&scroll){
+      var others=(window.rkAcc||[]).filter(function(c){ return c.card!==sec&&c.isOpen(); });
+      if(others.length){
+        var anchor=sec.getBoundingClientRect().top;
+        others.forEach(function(c){ c.setOpen(false,false,true); });
+        var d=sec.getBoundingClientRect().top-anchor; if(d) window.scrollBy(0,d);
+      }
+    }
+    open=o;
     more.classList.toggle('is-open',open); clip.classList.toggle('is-open',open);
-    clip.style.height=clip.offsetHeight+'px'; void clip.offsetHeight;
-    clip.style.height=open?clip.scrollHeight+'px':'';
-    if(open){ var done=function(){ if(open) clip.style.height='auto'; clip.removeEventListener('transitionend',done); }; clip.addEventListener('transitionend',done); }
+    if(instant){
+      clip.style.transition='none'; clip.style.height=open?'auto':''; void clip.offsetHeight; clip.style.transition='';
+    } else {
+      clip.style.height=clip.offsetHeight+'px'; void clip.offsetHeight;
+      clip.style.height=open?clip.scrollHeight+'px':'';
+      if(open){ var done=function(){ if(open) clip.style.height='auto'; clip.removeEventListener('transitionend',done); }; clip.addEventListener('transitionend',done); }
+    }
     btn.textContent=open?'Show less':'Show all'; btn.setAttribute('aria-expanded',open?'true':'false');
-    if(!open && sec.getBoundingClientRect().top<0) sec.scrollIntoView({behavior:'smooth',block:'start'});
-  });
+    if(!open&&scroll&&sec.getBoundingClientRect().top<0) sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  (window.rkAcc=window.rkAcc||[]).push({ card: sec, setOpen: setOpen, isOpen: function(){ return open; } });
+  btn.addEventListener('click',function(e){ e.preventDefault(); setOpen(!open,true); });
 })();
 
 /* Modal: How I work */
