@@ -327,27 +327,38 @@ document.querySelectorAll('[data-proto]').forEach(function(box){
   render();
 })();
 
-/* Touch screens have no hover: the interface inside the phone of each case card glides once when the card comes into view.
-   (It used to follow the scroll position frame by frame, which stuttered while the page was moving.) */
+/* Touch screens have no hover: the interface inside the phone of each case card is driven by the page scroll.
+   It moves only while the page moves; the value is eased every frame so it does not stutter. */
 (function () {
   if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-  var DIST = 90, SHIFT = 100;
-  function target(it) { return it.x ? 'translateX(-' + SHIFT + 'px)' : 'translateY(-' + DIST + 'px)'; }
-  var items = [].slice.call(document.querySelectorAll('.case')).map(function (card) {
-    var s = card.querySelector('.phone__scroll, .tour__pano'); return s ? { card: card, s: s, x: s.classList.contains('tour__pano') } : null;
-  }).filter(Boolean);
-  items.forEach(function (it) {
-    it.s.style.transition = 'transform 1.6s cubic-bezier(.45,.05,.25,1)';
-    var io = new IntersectionObserver(function (e) {
-      if (it.card.classList.contains('case--open')) return;
-      var en = e[0];
-      if (en.isIntersecting && en.intersectionRatio >= .55) it.s.style.transform = target(it);
-      else if (!en.isIntersecting) it.s.style.transform = '';
-    }, { threshold: [0, .55] });
-    io.observe(it.card.querySelector('.case__row') || it.card);
+  var DIST = 166, SHIFT = 100, frame = 0;
+  var items = [];
+  [].forEach.call(document.querySelectorAll('.case'), function (card) {
+    var s = card.querySelector('.phone__scroll, .tour__pano'); if (!s) return;
+    s.style.transition = 'none';
+    items.push({ card: card, row: card.querySelector('.case__row') || card, s: s, pano: s.classList.contains('tour__pano'), now: 0 });
   });
+  function tick() {
+    var moving = false, vh = window.innerHeight;
+    items.forEach(function (it) {
+      var goal = 0;
+      if (!it.card.classList.contains('case--open')) {
+        // starts at rest (also for a card already on screen when the page loads), ends half a screen of scroll later
+        var start = Math.max(0, it.row.getBoundingClientRect().top + window.scrollY - vh * .55);
+        goal = Math.max(0, Math.min(1, (window.scrollY - start) / (vh * .5)));
+      }
+      var d = goal - it.now;
+      if (Math.abs(d) > .002) { it.now += d * .16; moving = true; } else it.now = goal;
+      it.s.style.transform = it.pano ? 'translateX(' + (-SHIFT * it.now) + 'px)' : 'translateY(' + (-DIST * it.now) + 'px)';
+    });
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  }
+  function kick() { if (!frame) frame = requestAnimationFrame(tick); }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  if ('ResizeObserver' in window) new ResizeObserver(kick).observe(document.body);
+  kick();
 })();
 
 /* 3D tour prototype: load the scene only after a tap */
@@ -768,4 +779,93 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   function pause() { anims.forEach(function (a) { a.pause(); }); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else pause(); }, { threshold: .3 }).observe(box);
   box.__rmk = { anims: anims, build: build, type: type, T: T };
+})();
+
+// Mobile navigation between the page blocks: a pill at the bottom with the current block name.
+(function () {
+  var items = [['About me', '.hero'], ['Tabby Plus', '#tabby-plus'], ['3D-tours', '#3d-tours'], ['Realty AI', '#realty-ai'], ['Experience', '.exp']]
+    .map(function (x) { return { name: x[0], el: x[1].charAt(0) === '#' ? document.getElementById(x[1].slice(1)) : document.querySelector(x[1]) }; })
+    .filter(function (x) { return x.el; });
+  if (!items.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var nav = document.createElement('nav');
+  nav.className = 'pnav';
+  nav.setAttribute('aria-label', 'Page sections');
+  nav.innerHTML = '<div class="pnav__pop"><ul class="pnav__list" id="pnav-list"></ul></div><div class="pnav__bar">' +
+    '<button type="button" class="pnav__pill" aria-expanded="false" aria-controls="pnav-list"><span></span></button>' +
+    '</div>';
+  document.body.appendChild(nav);
+  var list = nav.querySelector('.pnav__list'), pill = nav.querySelector('.pnav__pill'),
+      title = pill.querySelector('span'), current = 0,
+      lastY = window.scrollY, travelled = 0, quietUntil = 0;
+  // the pill fades after about a screen and a half of scrolling; a tap brings it back
+  function wake(quiet) {
+    travelled = 0; quietUntil = Date.now() + (quiet || 0);
+    nav.classList.remove('is-dim');
+  }
+
+  function menu(open) {
+    // the pill turns into the menu: the closed shape of the list is exactly the pill (size and place)
+    if (open) {
+      var p = pill.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      nav.style.setProperty('--pw', p.width + 'px');
+      nav.style.setProperty('--dx', (p.left + p.width / 2 - (n.left + n.width / 2)) + 'px');
+    }
+    list.classList.toggle('is-open', open);
+    nav.classList.toggle('is-menu', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function sync() {
+    var line = window.innerHeight * .4;
+    current = 0;
+    items.forEach(function (it, i) { if (it.el.getBoundingClientRect().top <= line) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items.length - 1;
+    title.textContent = items[current].name;
+    [].forEach.call(list.querySelectorAll('button'), function (b, i) {
+      if (i === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    var on = window.scrollY > 120;
+    if (Date.now() > quietUntil) travelled += Math.abs(window.scrollY - lastY);
+    lastY = window.scrollY;
+    if (!on) wake(); else if (travelled > window.innerHeight * 1.5 && !list.classList.contains('is-open')) nav.classList.add('is-dim');
+    nav.classList.toggle('is-on', on);
+    if (!on) menu(false);
+  }
+
+  items.forEach(function (it, i) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = it.name;
+    b.addEventListener('click', function () {
+      menu(false);
+      wake(1500);   // the jump itself does not count as scrolling
+      var all = window.rkAcc || [];
+      var open = all.filter(function (c) { return c.isOpen(); })[0];
+      var jump = open && open.card !== it.el;
+      if (jump) {
+        // leaving an open case: fold it at once, unfold the chosen one and go straight there
+        open.setOpen(false, false, true);
+        all.forEach(function (c) { if (c.card === it.el) c.setOpen(true, false, true); });
+      }
+      // the phone mockup sticks out above some cards: keep it in view
+      var phone = it.el.querySelector('.case__phone'), y = it.el.getBoundingClientRect().top;
+      if (phone) y = Math.min(y, phone.getBoundingClientRect().top);
+      var top = i ? y + window.scrollY - 12 : 0;
+      window.scrollTo({ top: top, behavior: jump || reduce ? 'instant' : 'smooth' });
+      sync();
+    });
+    li.appendChild(b); list.appendChild(li);
+  });
+  pill.addEventListener('click', function () { wake(); menu(!list.classList.contains('is-open')); });
+  // a tap outside only folds the menu back, it must not open whatever lies under the finger
+  document.addEventListener('click', function (e) {
+    if (nav.contains(e.target) || !list.classList.contains('is-open')) return;
+    e.preventDefault(); e.stopPropagation(); menu(false);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  // a case changes the page height while it opens or folds
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(document.body);
+  sync();
 })();

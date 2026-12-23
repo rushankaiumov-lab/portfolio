@@ -533,6 +533,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nb { flex-direction: column; gap: 24px; align-items: stretch; }
 .nb__item { width: 100%; flex: none; gap: 9px; }
 .nb__box, .nb__box--plan, .nb__box--tour { height: auto; aspect-ratio: 536 / 345; }
+.nb__box--plan { border-radius: 24px; }
 .nb__box--plan img { height: 88.7%; }
 
 /* shooting app demo: two phones side by side (Figma 29:23621) */
@@ -674,7 +675,7 @@ html.modal-open { overflow: hidden; }
 /* Realty AI: scenario animation on desktop (1 unit = 1/536 of the stage width) */
 .rdk { margin: 0 32px 56px; border-radius: 28px; background: #ededed; padding: 12px; }
 .rdk__box { container-type: inline-size; }
-.rdk__s { --u: calc(100cqw / 536); position: relative; aspect-ratio: 536 / 381; overflow: hidden; border-radius: calc(var(--u) * 9); background: #e9e8e4; isolation: isolate; user-select: none; font-family: var(--font-text); color: #1a1a1a; transform: translateZ(0); }
+.rdk__s { --u: calc(100cqw / 536); position: relative; aspect-ratio: 536 / 381; overflow: hidden; border-radius: 16px; background: #e9e8e4; isolation: isolate; user-select: none; font-family: var(--font-text); color: #1a1a1a; transform: translateZ(0); }
 .rdk__s img { position: absolute; display: block; max-width: none; -webkit-user-drag: none; }
 .rdk__m0 { left: calc(var(--u) * 230.8); top: 0; width: calc(var(--u) * 305.2); height: calc(var(--u) * 381); }
 .rdk__cls { position: absolute; inset: 0; }
@@ -683,7 +684,7 @@ html.modal-open { overflow: hidden; }
 .rdk__map { left: calc(var(--u) * 113.53); top: calc(var(--u) * -18.98); width: calc(var(--u) * 706.85); height: auto; }
 .rdk__pin { width: calc(var(--u) * 42); height: auto; opacity: 0; transform-origin: 50% 85%; will-change: transform, opacity; }
 .rdk__ctrl { left: calc(var(--u) * 507); top: calc(var(--u) * 157); width: calc(var(--u) * 30); height: auto; }
-.rdk__pn { position: absolute; left: 0; top: 0; width: calc(var(--u) * 230.8); height: 100%; background: #fff; border-radius: 0 calc(var(--u) * 14.9) calc(var(--u) * 14.9) 0; overflow: hidden; box-shadow: 0 0 calc(var(--u) * 8) rgba(0,0,0,.08); z-index: 3; }
+.rdk__pn { position: absolute; left: 0; top: 0; width: calc(var(--u) * 230.8); height: 100%; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 0 calc(var(--u) * 8) rgba(0,0,0,.08); z-index: 3; }
 .rdk__st, .rdk__cv { position: absolute; inset: 0; will-change: opacity; }
 .rdk__cv { opacity: 0; }
 .rdk__lg { left: calc(var(--u) * 111.2); top: calc(var(--u) * 145.5); width: calc(var(--u) * 8.2); height: auto; }
@@ -725,7 +726,7 @@ html.modal-open { overflow: hidden; }
 .rdk__sw img { left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
 .rdk__bar { left: calc(var(--u) * 236.73); top: calc(var(--u) * 338.71); width: calc(var(--u) * 148.75); height: auto; }
 .rdk__x { position: absolute; left: calc(var(--u) * 361.8); top: calc(var(--u) * 15); width: calc(var(--u) * 14.4); height: calc(var(--u) * 14.4); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23151515' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3.6 3.6l6.8 6.8M10.4 3.6l-6.8 6.8'/%3E%3C/svg%3E") no-repeat center / 55% 55%; box-shadow: 0 0 calc(var(--u) * 2.4) rgba(0,0,0,.16), 0 calc(var(--u) * .6) calc(var(--u) * 2) rgba(0,0,0,.1); }
-@media (max-width: 640px) { .rdk { margin: 0 24px 40px; padding: 6px; border-radius: 18px; } }
+@media (max-width: 640px) { .rdk { margin: 0 24px 40px; padding: 6px; border-radius: 18px; } .rdk__s, .rdk__pn { border-radius: 12px; } }
 
 /* Key strengths: no bullets, more air between items */
 #how-modal .strengths li { padding: 0 0 20px; line-height: 24px; }
@@ -758,7 +759,7 @@ html.modal-open { overflow: hidden; }
 
 /* UX test results carousel */
 .carousel .strip--ux { display: flex; gap: 16px; scroll-padding-left: 32px; }
-.carousel .strip--ux img { display: block; flex: 0 0 auto; width: min(470px, calc(100vw - 96px)); height: auto; border-radius: 9.3px; scroll-snap-align: start; }
+.carousel .strip--ux img { display: block; flex: 0 0 auto; width: min(470px, calc(100vw - 96px)); height: auto; border-radius: 16px; scroll-snap-align: start; }
 
 /* 3D tour: wide modal; the close button sits above the card so it never covers the player's own buttons */
 .modal--tour { width: min(1280px, calc(100% - 24px)); }
@@ -802,3 +803,28 @@ html { overflow-anchor: none; }
 @media (max-width: 640px) { .rmk { margin: 0 24px 40px; padding: 20px 6px; border-radius: 18px; } }
 /* one demo per screen: desktop scenario on wide screens, phone scenario on phones */
 @media (max-width: 640px) { .rdk { display: none; } .rmk { display: flex; } }
+
+/* Mobile section navigation */
+.pnav { display: none; }
+@media (max-width: 640px) {
+  .page { padding-bottom: 96px; }
+  .pnav { display: flex; justify-content: center; position: fixed; z-index: 40; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+  .pnav.is-on { opacity: 1; visibility: visible; transform: none; }
+  .pnav button { font: 500 15px/20px var(--font-text); color: var(--text-invert); border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pnav__bar { display: flex; }
+  .pnav .pnav__pill, .pnav__list { background-color: var(--btn-dark); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .pnav .pnav__pill { pointer-events: auto; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 24px; transition: opacity 0s, background-color .45s cubic-bezier(.4,0,.2,1), box-shadow .45s cubic-bezier(.4,0,.2,1), -webkit-backdrop-filter .45s cubic-bezier(.4,0,.2,1), backdrop-filter .45s cubic-bezier(.4,0,.2,1); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+  /* after a long scroll the pill steps back: see-through with the page blurred behind it */
+  .pnav.is-dim .pnav__pill { background-color: rgba(46,46,46,.55); box-shadow: 0 8px 24px rgba(0,0,0,.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .pnav.is-menu .pnav__pill { opacity: 0; pointer-events: none; transition: opacity 0s linear .2s; }
+  .pnav__pill::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+  .pnav__pop { position: absolute; z-index: 2; bottom: 0; left: 50%; width: 220px; margin-left: -110px; display: flex; justify-content: center; }
+  /* the menu is a bubble blown out of the pill: it starts with the pill's size and place and springs to full size */
+  .pnav__list { list-style: none; margin: 0; padding: 8px 0; flex: none; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; overflow: hidden; width: var(--pw, 130px); height: 48px; border-radius: 24px; transform: translateX(var(--dx, 0px)); visibility: hidden; opacity: 0; transition: border-radius .36s ease, width .36s cubic-bezier(.45,0,.2,1), height .36s cubic-bezier(.45,0,.2,1), transform .36s cubic-bezier(.45,0,.2,1), opacity .16s ease .3s, visibility 0s .46s; }
+  .pnav__list.is-open { pointer-events: auto; width: 220px; height: 236px; border-radius: 28px; transform: none; visibility: visible; opacity: 1; transition: width .5s cubic-bezier(.34,1.12,.4,1), height .5s cubic-bezier(.34,1.12,.4,1), transform .5s cubic-bezier(.34,1.12,.4,1), border-radius .4s ease, opacity .16s ease, visibility 0s; }
+  .pnav__list li { flex: none; width: 204px; opacity: 0; transform: translateY(8px); transition: opacity .12s ease, transform .2s ease; }
+  .pnav__list.is-open li { opacity: 1; transform: none; transition: opacity .3s ease .14s, transform .45s cubic-bezier(.34,1.1,.4,1) .08s; }
+  .pnav__list button { display: block; width: 100%; padding: 12px 16px; border-radius: 20px; text-align: left; }
+  .pnav__list button[aria-current] { background: rgba(255,255,255,.14); }
+}
+@media (prefers-reduced-motion: reduce) { .pnav, .pnav__list, .pnav__list li, .pnav .pnav__pill { transition: none !important; } }
