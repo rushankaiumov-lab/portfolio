@@ -807,8 +807,8 @@ html { overflow-anchor: none; }
 /* Mobile section navigation */
 .pnav, .snav { display: none; }
 @media (max-width: 999px) {
-  .page { padding-bottom: 96px; }
-  .pnav { display: flex; justify-content: center; position: fixed; z-index: 40; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+  .page { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .pnav { display: flex; justify-content: center; position: fixed; z-index: 40; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
   .pnav.is-on { opacity: 1; visibility: visible; transform: none; }
   .pnav button { font: 500 15px/20px var(--font-text); color: var(--text-invert); border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .pnav__bar { display: flex; }
@@ -840,3 +840,9 @@ html { overflow-anchor: none; }
   .snav button[aria-current] { color: #000; }
 }
 @media (prefers-reduced-motion: reduce) { .snav, .snav li, .snav button, .snav span { transition: none; } }
+
+/* Realty AI card: one map pin is active at a time, the page scroll walks it from the top one to the bottom one */
+.phone__pins { position: absolute; inset: 0; pointer-events: none; }
+.phone__pin { position: absolute; height: auto; opacity: 0; transform: scale(.9); transition: opacity .25s ease, transform .35s cubic-bezier(.34,1.5,.5,1); }
+.phone__pin.is-active { opacity: 1; transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .phone__pin { transition: none; transform: none; } .phone__pin.is-active { transform: none; } }

@@ -842,9 +842,9 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
       li.querySelector('span').style.transform = 'perspective(240px) rotateX(' + (-d * 16) + 'deg) scale(' + (1 - Math.abs(d) * .04) + ')';
       li.style.opacity = [1, .7, .42, .24, .12][Math.abs(d)];
     });
-    var on = window.scrollY > 120;
+    var moved = window.scrollY > 120, on = moved && current > 0;   // the pill never says "About me": it shows up from the first case on
     nav.classList.toggle('is-on', on);
-    side.classList.toggle('is-on', on);
+    side.classList.toggle('is-on', moved);
     if (on !== shown) { shown = on; if (on) wake(); else menu(false); }
   }
 
@@ -888,6 +888,25 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   }, { passive: true });
   window.addEventListener('resize', sync);
   // a case changes the page height while it opens or folds
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(document.body);
+  sync();
+})();
+
+// Realty AI card: the active map pin follows the page scroll (both ways)
+(function () {
+  var box = document.querySelector('[data-pins]'); if (!box) return;
+  var pins = box.querySelectorAll('.phone__pin'), row = box.closest('.case__row'), active = -1;
+  function sync() {
+    // the walk happens while the middle of the card goes from 80% to 25% of the window height
+    var r = row.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh * .8 - (r.top + r.height / 2)) / (vh * .55)));
+    var i = Math.min(pins.length - 1, Math.floor(p * pins.length));
+    if (i === active) return;
+    active = i;
+    [].forEach.call(pins, function (pin, n) { pin.classList.toggle('is-active', n === i); });
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
   if ('ResizeObserver' in window) new ResizeObserver(sync).observe(document.body);
   sync();
 })();
