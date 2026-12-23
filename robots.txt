@@ -10,4 +10,4 @@ Disallow: /tilda/event*
 Disallow:
 
 
-Sitemap: http://rushan-kaiumov.ru/sitemap.xml
+Sitemap: https://www.rushan-kaiumov.com/sitemap.xml
