@@ -797,23 +797,30 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
     '</div>';
   document.body.appendChild(nav);
   var list = nav.querySelector('.pnav__list'), pill = nav.querySelector('.pnav__pill'),
-      title = pill.querySelector('span'), current = 0,
-      lastY = window.scrollY, travelled = 0, quietUntil = 0;
-  // the pill fades after about a screen and a half of scrolling; a tap brings it back
-  function wake(quiet) {
-    travelled = 0; quietUntil = Date.now() + (quiet || 0);
+      title = pill.querySelector('span'), current = 0, shown = false, timer = 0, openedAt = 0;
+  // wide screens: the same list as a drum to the right of the column, the current block in the middle
+  var side = document.createElement('nav');
+  side.className = 'snav';
+  side.setAttribute('aria-label', 'Page sections');
+  side.innerHTML = '<ul></ul>';
+  document.body.appendChild(side);
+  // the pill turns see-through a moment after it was last touched
+  function wake() {
+    clearTimeout(timer);
     nav.classList.remove('is-dim');
+    if (shown && !list.classList.contains('is-open')) timer = setTimeout(function () { nav.classList.add('is-dim'); }, 2500);
   }
-
   function menu(open) {
     // the pill turns into the menu: the closed shape of the list is exactly the pill (size and place)
     if (open) {
+      openedAt = window.scrollY;
       var p = pill.getBoundingClientRect(), n = nav.getBoundingClientRect();
       nav.style.setProperty('--pw', p.width + 'px');
       nav.style.setProperty('--dx', (p.left + p.width / 2 - (n.left + n.width / 2)) + 'px');
     }
     list.classList.toggle('is-open', open);
     nav.classList.toggle('is-menu', open);
+    wake();
     pill.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   function sync() {
@@ -822,41 +829,52 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
     items.forEach(function (it, i) { if (it.el.getBoundingClientRect().top <= line) current = i; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items.length - 1;
     title.textContent = items[current].name;
-    [].forEach.call(list.querySelectorAll('button'), function (b, i) {
-      if (i === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    [list, side].forEach(function (root) {
+      [].forEach.call(root.querySelectorAll('button'), function (btn, i) {
+        if (i === current) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
+      });
+    });
+    // the drum: every item sits on a wheel, turned by its distance from the current one, and fades towards the edges
+    [].forEach.call(side.querySelectorAll('li'), function (li, i) {
+      // rows keep their full height so that they are easy to hit; only the text inside is tilted
+      var d = i - current;
+      li.style.transform = 'translateY(' + d * 40 + 'px)';
+      li.querySelector('span').style.transform = 'perspective(240px) rotateX(' + (-d * 16) + 'deg) scale(' + (1 - Math.abs(d) * .04) + ')';
+      li.style.opacity = [1, .7, .42, .24, .12][Math.abs(d)];
     });
     var on = window.scrollY > 120;
-    if (Date.now() > quietUntil) travelled += Math.abs(window.scrollY - lastY);
-    lastY = window.scrollY;
-    if (!on) wake(); else if (travelled > window.innerHeight * 1.5 && !list.classList.contains('is-open')) nav.classList.add('is-dim');
     nav.classList.toggle('is-on', on);
-    if (!on) menu(false);
+    side.classList.toggle('is-on', on);
+    if (on !== shown) { shown = on; if (on) wake(); else menu(false); }
   }
 
+  function go(it, i) {
+    menu(false);
+    var all = window.rkAcc || [];
+    var open = all.filter(function (c) { return c.isOpen(); })[0];
+    var jump = open && open.card !== it.el;
+    if (jump) {
+      // leaving an open case: fold it at once, unfold the chosen one and go straight there
+      open.setOpen(false, false, true);
+      all.forEach(function (c) { if (c.card === it.el) c.setOpen(true, false, true); });
+    }
+    // the phone mockup sticks out above some cards: keep it in view
+    var phone = it.el.querySelector('.case__phone'), y = it.el.getBoundingClientRect().top;
+    if (phone) y = Math.min(y, phone.getBoundingClientRect().top);
+    var top = i ? y + window.scrollY - 12 : 0;
+    window.scrollTo({ top: top, behavior: jump || reduce ? 'instant' : 'smooth' });
+    sync();
+  }
   items.forEach(function (it, i) {
-    var li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button'; b.textContent = it.name;
-    b.addEventListener('click', function () {
-      menu(false);
-      wake(1500);   // the jump itself does not count as scrolling
-      var all = window.rkAcc || [];
-      var open = all.filter(function (c) { return c.isOpen(); })[0];
-      var jump = open && open.card !== it.el;
-      if (jump) {
-        // leaving an open case: fold it at once, unfold the chosen one and go straight there
-        open.setOpen(false, false, true);
-        all.forEach(function (c) { if (c.card === it.el) c.setOpen(true, false, true); });
-      }
-      // the phone mockup sticks out above some cards: keep it in view
-      var phone = it.el.querySelector('.case__phone'), y = it.el.getBoundingClientRect().top;
-      if (phone) y = Math.min(y, phone.getBoundingClientRect().top);
-      var top = i ? y + window.scrollY - 12 : 0;
-      window.scrollTo({ top: top, behavior: jump || reduce ? 'instant' : 'smooth' });
-      sync();
+    [list, side.querySelector('ul')].forEach(function (ul) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      var label = document.createElement('span'); label.textContent = it.name; b.appendChild(label);
+      b.addEventListener('click', function () { go(it, i); });
+      li.appendChild(b); ul.appendChild(li);
     });
-    li.appendChild(b); list.appendChild(li);
   });
-  pill.addEventListener('click', function () { wake(); menu(!list.classList.contains('is-open')); });
+  pill.addEventListener('click', function () { menu(!list.classList.contains('is-open')); });
   // a tap outside only folds the menu back, it must not open whatever lies under the finger
   document.addEventListener('click', function (e) {
     if (nav.contains(e.target) || !list.classList.contains('is-open')) return;
@@ -864,6 +882,10 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   window.addEventListener('scroll', sync, { passive: true });
+  // scrolling the page folds the open menu, like a tap outside
+  window.addEventListener('scroll', function () {
+    if (list.classList.contains('is-open') && Math.abs(window.scrollY - openedAt) > 8) menu(false);
+  }, { passive: true });
   window.addEventListener('resize', sync);
   // a case changes the page height while it opens or folds
   if ('ResizeObserver' in window) new ResizeObserver(sync).observe(document.body);
