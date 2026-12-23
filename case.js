@@ -571,6 +571,13 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   }
   function fade(el, list) { A(el, list.map(function (x) { return [x[0], { opacity: x[1] }]; })); }
   var PAN = 'translate(' + u(6) + ', ' + u(-53) + ') scale(1)', HOME = 'translate(0, 0) scale(1)';
+  // progress dots, as in Figma: the dark one steps left to right, 300ms per step, ease-in-out, starting when "Thinking" appears
+  function dots(el, t) {
+    [].forEach.call(el.querySelectorAll('b'), function (b, i) {
+      var at = t + i * 300, off = { transform: 'scale(1)', backgroundColor: 'rgba(0,0,0,.32)' }, on = { transform: 'scale(1.4)', backgroundColor: 'rgba(46,46,46,1)' };
+      A(b, [[0, off], [at - 300, off, 'ease-in-out'], [at, on, 'ease-in-out'], [at + 300, off], [T, off]]);
+    });
+  }
   function build() {
     fade(st, [[0, 1], [3000, 1], [3400, 0], [24800, 0], [25400, 1], [T, 1]]);
     fade(cv, [[0, 0], [3200, 0], [3600, 1], [24400, 1], [25000, 0], [T, 0]]);
@@ -579,11 +586,11 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
     A(snd, [[0, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }], [700, { backgroundColor: '#c9c8c6' }], [780, { backgroundColor: '#1a1a1a' }], [3000, { backgroundColor: '#1a1a1a', transform: 'scale(1)' }], [3120, { transform: 'scale(.86)' }], [3300, { backgroundColor: '#1a1a1a', transform: 'scale(1)' }], [T, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }]]);
     A(snd2, [[0, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }], [9400, { backgroundColor: '#c9c8c6' }], [9480, { backgroundColor: '#1a1a1a' }], [11000, { backgroundColor: '#1a1a1a', transform: 'scale(1)' }], [11110, { transform: 'scale(.86)' }], [11250, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }], [T, { backgroundColor: '#c9c8c6', transform: 'scale(1)' }]]);
     appear(b1, 3700, 450, 8);
-    fade(th1, [[0, 0], [4200, 0], [4400, 1], [5200, 1], [5330, 0], [T, 0]]);
+    fade(th1, [[0, 0], [4200, 0], [4400, 1], [5200, 1], [5330, 0], [T, 0]]); dots(th1, 4300);
     fade(ht1, [[0, 0], [5300, 0], [5600, 1], [12600, 1], [12900, 0], [T, 0]]);
     fade(ht2, [[0, 0], [12700, 0], [13000, 1], [T, 1]]);
     appear(b2, 11200, 450, 8);
-    fade(th2, [[0, 0], [11800, 0], [12000, 1], [12600, 1], [12720, 0], [T, 0]]);
+    fade(th2, [[0, 0], [11800, 0], [12000, 1], [12600, 1], [12720, 0], [T, 0]]); dots(th2, 11900);
     appear(rw, 14900, 600, 10);
     A(row, [[0, { transform: X(0) }], [16000, { transform: X(0) }, EIO], [17400, { transform: X(-215) }], [T, { transform: X(-215) }]]);
     A(tap, [[0, { opacity: 0, transform: 'scale(1.6)' }], [17800, { opacity: 0, transform: 'scale(1.6)' }, EO], [18000, { opacity: 1, transform: 'scale(1)' }], [18200, { opacity: 1, transform: 'scale(.8)' }], [18500, { opacity: 0, transform: 'scale(1.3)' }], [T, { opacity: 0, transform: 'scale(1.3)' }]]);
@@ -678,11 +685,11 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   var box = document.querySelector('[data-rmk]'); if (!box || !box.animate) return;
   var s = box.querySelector('.rmk__s');
   var q = function (a) { return box.querySelector(a); };
-  var s1 = q('[data-s1]'), s3 = q('[data-s3]'), s4 = q('[data-s4]'), s6 = q('[data-s6]'), sc = q('[data-sc]'), sh = q('[data-sh]'), dim = q('[data-dim]');
+  var s1 = q('[data-s1]'), s3 = q('[data-s3]'), s4 = q('[data-s4]'), s6 = q('[data-s6]'), sc = q('[data-sc]'), row = q('[data-row]'), sh = q('[data-sh]'), dim = q('[data-dim]');
   var mka = q('[data-mka]'), mkb = q('[data-mkb]'), th1 = q('[data-th1]'), th2 = q('[data-th2]'), mid = q('[data-mid]');
   var ip = q('[data-ip]'), tx = q('[data-tx]'), snd = q('[data-snd]'), tap = q('[data-tap]');
   var TEXT = 'Up to \u20BD30M, an hour to Paveletskaya', T0 = 6100, CPS = 22, OFF = 8000;
-  var T = 24400, anims = [], master = null, raf = 0, shown = -1;
+  var T = 28300, anims = [], master = null, raf = 0, shown = -1;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EIO = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.16,1,.3,1)';
   function m(n) { return 'calc(var(--m) * ' + n + ')'; }
@@ -693,35 +700,54 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
   }
   function fade(el, list) { A(el, list.map(function (x) { return [x[0], { opacity: x[1] }]; })); }
   // the taps: [time, x, y] in screenshot units
-  var TAPS = [[900, 120, 478], [11400, 150, 250], [13500, 281, 720], [18800, 41, 108], [20300, 281, 857]];
+  var TAPS = [[900, 120, 478], [15300, 150, 230], [17400, 281, 720], [22700, 41, 108], [24200, 281, 857]];
+  // the offers are browsed first: [start, end, carousel position after it]; the last one goes back to the floor plan that gets tapped
+  var ROW = [[10900, 11600, 584], [12300, 13000, 1168], [13800, 14600, 292]];
   // the listing is scrolled with two swipes: [start, end, total scroll after it]
-  var SWIPES = [[15100, 16000, 760], [16700, 17600, 1680]];
+  var SWIPES = [[19000, 19900, 760], [20600, 21500, 1680]];
+  // progress dots, as in Figma: the dark one steps left to right, 300ms per step, ease-in-out, starting when "Thinking" appears
+  function dots(el, t) {
+    [].forEach.call(el.querySelectorAll('b'), function (b, i) {
+      var at = t + i * 300, off = { transform: 'scale(1)', backgroundColor: 'rgba(0,0,0,.32)' }, on = { transform: 'scale(1.4)', backgroundColor: 'rgba(46,46,46,1)' };
+      A(b, [[0, off], [at - 300, off, 'ease-in-out'], [at, on, 'ease-in-out'], [at + 300, off], [T, off]]);
+    });
+  }
   function build() {
-    fade(s1, [[0, 1], [1350, 1], [1750, 0], [23600, 0], [24200, 1], [T, 1]]);
-    fade(mka, [[0, 1], [1850, 1], [2050, 0], [24250, 0], [24300, 1], [T, 1]]);
-    fade(th1, [[0, 0], [2200, 0], [2400, 1], [3300, 1], [3450, 0], [T, 0]]);
-    A(mkb, [[0, { transform: 'scaleY(1)' }], [3400, { transform: 'scaleY(1)' }, 'cubic-bezier(.3,0,.5,1)'], [5600, { transform: 'scaleY(0)' }], [24250, { transform: 'scaleY(0)' }], [24300, { transform: 'scaleY(1)' }], [T, { transform: 'scaleY(1)' }]]);
+    fade(s1, [[0, 1], [1350, 1], [1750, 0], [27500, 0], [28100, 1], [T, 1]]);
+    fade(mka, [[0, 1], [1850, 1], [2050, 0], [28150, 0], [28200, 1], [T, 1]]);
+    fade(th1, [[0, 0], [2200, 0], [2400, 1], [3300, 1], [3450, 0], [T, 0]]); dots(th1, 2300);
+    A(mkb, [[0, { transform: 'scaleY(1)' }], [3400, { transform: 'scaleY(1)' }, 'cubic-bezier(.3,0,.5,1)'], [5600, { transform: 'scaleY(0)' }], [28150, { transform: 'scaleY(0)' }], [28200, { transform: 'scaleY(1)' }], [T, { transform: 'scaleY(1)' }]]);
     fade(ip, [[0, 0], [T0 - 320, 0], [T0 - 300, 1], [8300, 1], [8320, 0], [T, 0]]);
     A(snd, [[0, { opacity: 0, transform: 'scale(1)' }], [T0, { opacity: 0, transform: 'scale(1)' }], [T0 + 120, { opacity: 1, transform: 'scale(1)' }], [OFF, { opacity: 1, transform: 'scale(1)' }], [OFF + 110, { opacity: 1, transform: 'scale(.86)' }], [OFF + 300, { opacity: 0, transform: 'scale(1)' }], [T, { opacity: 0, transform: 'scale(1)' }]]);
     A(mid, [[0, { opacity: 0, transform: Y(30) }], [OFF, { opacity: 0, transform: Y(30) }, EO], [OFF + 380, { opacity: 1, transform: Y(0) }], [10400, { opacity: 1, transform: Y(0) }], [10450, { opacity: 0, transform: Y(0) }], [T, { opacity: 0, transform: Y(30) }]]);
-    fade(th2, [[0, 0], [8500, 0], [8700, 1], [9450, 1], [9600, 0], [T, 0]]);
-    A(s3, [[0, { opacity: 0, transform: Y(50) }], [9550, { opacity: 0, transform: Y(50) }, EO], [10200, { opacity: 1, transform: Y(0) }], [24250, { opacity: 1, transform: Y(0) }], [24300, { opacity: 0, transform: Y(0) }], [T, { opacity: 0, transform: Y(50) }]]);
-    fade(dim, [[0, 0], [11800, 0], [12200, .56], [19400, .56], [19800, 0], [T, 0]]);
-    A(sh, [[0, { opacity: 1, transform: Y(470) }], [11800, { opacity: 1, transform: Y(470) }, EO], [12350, { opacity: 1, transform: Y(0) }], [14450, { opacity: 1, transform: Y(0) }], [14460, { opacity: 0, transform: Y(470) }], [T, { opacity: 0, transform: Y(470) }]]);
+    fade(th2, [[0, 0], [8500, 0], [8700, 1], [9450, 1], [9600, 0], [T, 0]]); dots(th2, 8600);
+    A(s3, [[0, { opacity: 0, transform: Y(50) }], [9550, { opacity: 0, transform: Y(50) }, EO], [10200, { opacity: 1, transform: Y(0) }], [28150, { opacity: 1, transform: Y(0) }], [28200, { opacity: 0, transform: Y(0) }], [T, { opacity: 0, transform: Y(50) }]]);
+    fade(dim, [[0, 0], [15700, 0], [16100, .56], [23300, .56], [23700, 0], [T, 0]]);
+    A(sh, [[0, { opacity: 1, transform: Y(470) }], [15700, { opacity: 1, transform: Y(470) }, EO], [16250, { opacity: 1, transform: Y(0) }], [18350, { opacity: 1, transform: Y(0) }], [18360, { opacity: 0, transform: Y(470) }], [T, { opacity: 0, transform: Y(470) }]]);
     // the listing card rises from the sheet as a full-height page and leaves the same way
-    A(s6, [[0, { opacity: 0, transform: Y(565) }], [13890, { opacity: 0, transform: Y(565) }], [13900, { opacity: 1, transform: Y(565) }, EO], [14450, { opacity: 1, transform: Y(0) }], [19400, { opacity: 1, transform: Y(0) }, 'cubic-bezier(.5,0,.75,0)'], [19800, { opacity: 1, transform: Y(1018) }], [19810, { opacity: 0, transform: Y(1018) }], [T, { opacity: 0, transform: Y(565) }]]);
-    A(s4, [[0, { opacity: 0, transform: 'scale(1.06)' }], [20700, { opacity: 0, transform: 'scale(1.06)' }, EO], [21350, { opacity: 1, transform: 'scale(1)' }], [24250, { opacity: 1, transform: 'scale(1)' }], [24300, { opacity: 0, transform: 'scale(1)' }], [T, { opacity: 0, transform: 'scale(1.06)' }]]);
+    A(s6, [[0, { opacity: 0, transform: Y(565) }], [17790, { opacity: 0, transform: Y(565) }], [17800, { opacity: 1, transform: Y(565) }, EO], [18350, { opacity: 1, transform: Y(0) }], [23300, { opacity: 1, transform: Y(0) }, 'cubic-bezier(.5,0,.75,0)'], [23700, { opacity: 1, transform: Y(1018) }], [23710, { opacity: 0, transform: Y(1018) }], [T, { opacity: 0, transform: Y(565) }]]);
+    A(s4, [[0, { opacity: 0, transform: 'scale(1.06)' }], [24600, { opacity: 0, transform: 'scale(1.06)' }, EO], [25250, { opacity: 1, transform: 'scale(1)' }], [28150, { opacity: 1, transform: 'scale(1)' }], [28200, { opacity: 0, transform: 'scale(1)' }], [T, { opacity: 0, transform: 'scale(1.06)' }]]);
     var FL = 'cubic-bezier(.3,.6,.25,1)', sk = [[0, { transform: Y(0) }]], from = 0;
     SWIPES.forEach(function (w) { sk.push([w[0], { transform: Y(-from) }, FL], [w[1], { transform: Y(-w[2]) }]); from = w[2]; });
-    sk.push([19850, { transform: Y(-from) }], [19860, { transform: Y(0) }], [T, { transform: Y(0) }]);
+    sk.push([23750, { transform: Y(-from) }], [23760, { transform: Y(0) }], [T, { transform: Y(0) }]);
     A(sc, sk);
+    var rk = [[0, { transform: 'translateX(0)' }]], x = 0;
+    function X(n) { return 'translateX(' + m(n) + ')'; }
+    ROW.forEach(function (w) { rk.push([w[0], { transform: X(-x) }, 'cubic-bezier(.45,0,.2,1)'], [w[1], { transform: X(-w[2]) }]); x = w[2]; });
+    rk.push([28150, { transform: X(-x) }], [28200, { transform: X(0) }], [T, { transform: X(0) }]);
+    A(row, rk);
     var kf = [[0, { opacity: 0, transform: 'translate(' + m(TAPS[0][1]) + ',' + m(TAPS[0][2]) + ') scale(1.6)' }]];
     function swipe(w) {
       var a = 'translate(' + m(400) + ',' + m(820) + ') ', b = 'translate(' + m(400) + ',' + m(430) + ') ';
       kf.push([w[0] - 160, { opacity: 0, transform: a + 'scale(1.4)' }, EO], [w[0], { opacity: 1, transform: a + 'scale(.9)' }, 'cubic-bezier(.4,0,.2,1)'], [w[0] + 360, { opacity: 1, transform: b + 'scale(.9)' }], [w[0] + 540, { opacity: 0, transform: b + 'scale(1.1)' }]);
     }
+    function side(w, i) {
+      var back = i === 2, a = 'translate(' + m(back ? 170 : 450) + ',' + m(230) + ') ', b = 'translate(' + m(back ? 440 : 120) + ',' + m(230) + ') ';
+      kf.push([w[0] - 160, { opacity: 0, transform: a + 'scale(1.4)' }, EO], [w[0], { opacity: 1, transform: a + 'scale(.9)' }, 'cubic-bezier(.45,0,.2,1)'], [w[0] + 450, { opacity: 1, transform: b + 'scale(.9)' }], [w[0] + 620, { opacity: 0, transform: b + 'scale(1.1)' }]);
+    }
     TAPS.forEach(function (p) {
-      if (p[0] === 18800) SWIPES.forEach(swipe);
+      if (p[0] === 15300) ROW.forEach(side);
+      if (p[0] === 22700) SWIPES.forEach(swipe);
       var at = 'translate(' + m(p[1]) + ',' + m(p[2]) + ') ';
       kf.push([p[0] - 10, { opacity: 0, transform: at + 'scale(1.6)' }, EO], [p[0] + 200, { opacity: 1, transform: at + 'scale(1)' }], [p[0] + 380, { opacity: 1, transform: at + 'scale(.8)' }], [p[0] + 640, { opacity: 0, transform: at + 'scale(1.3)' }]);
     });
@@ -737,7 +763,7 @@ document.querySelectorAll('[data-demo]').forEach(function (box) {
     tx.classList.toggle('on', t >= T0 - 300 && t < OFF);
   }
   function tick() { type((master.currentTime || 0) % T); raf = requestAnimationFrame(tick); }
-  if (reduce) { build(); anims.forEach(function (a) { a.pause(); a.currentTime = 13000; }); type(13000); return; }
+  if (reduce) { build(); anims.forEach(function (a) { a.pause(); a.currentTime = 16900; }); type(16900); return; }
   function play() { if (!master) build(); anims.forEach(function (a) { a.play(); }); if (!raf) raf = requestAnimationFrame(tick); }
   function pause() { anims.forEach(function (a) { a.pause(); }); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else pause(); }, { threshold: .3 }).observe(box);
